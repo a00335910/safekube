@@ -1,0 +1,25 @@
+policy:
+  namespace_whitelist:
+    - "staging"
+
+  protected_resources:
+    - "secrets"
+    - "serviceaccounts"
+    - "clusterroles"
+    - "clusterrolebindings"
+    - "persistentvolumes"
+    - "persistentvolumeclaims"
+
+  scaling_limits:
+    max_multiplier: 2
+    max_replicas: 10
+
+  rate_limits:
+    per_deployment_per_hour: 3
+    per_namespace_per_hour: 10
+
+  freeze_windows: []
+    # Example:
+    # - start: "2026-03-01T00:00:00Z"
+    #   end: "2026-03-01T06:00:00Z"
+    #   reason: "Planned maintenance"

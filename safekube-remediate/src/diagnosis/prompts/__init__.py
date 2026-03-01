@@ -1,0 +1,1 @@
+"""Diagnostic prompt templates for each incident type."""

@@ -1,0 +1,38 @@
+﻿apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: safekube-executor
+  namespace: safekube-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: safekube-executor-role
+  namespace: staging
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "delete"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "deployments/rollback"]
+    verbs: ["get", "list", "patch", "update"]
+  - apiGroups: ["apps"]
+    resources: ["replicasets"]
+    verbs: ["get", "list"]
+  - apiGroups: ["autoscaling"]
+    resources: ["horizontalpodautoscalers"]
+    verbs: ["get", "list", "create", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: safekube-executor-binding
+  namespace: staging
+subjects:
+  - kind: ServiceAccount
+    name: safekube-executor
+    namespace: safekube-system
+roleRef:
+  kind: Role
+  name: safekube-executor-role
+  apiGroup: rbac.authorization.k8s.io

@@ -1,0 +1,98 @@
+runbooks:
+  - id: "RB-001"
+    name: "Restart Pod"
+    action_type: "restart"
+    risk_level: "LOW"
+    risk_value: 0.25
+    applicable_root_causes:
+      - "CONFIG_ERROR"
+      - "CODE_REGRESSION"
+    description: "Delete the affected pod to trigger a fresh restart"
+    parameters:
+      target: "pod"
+
+  - id: "RB-002"
+    name: "Rollback Deployment"
+    action_type: "rollback"
+    risk_level: "MEDIUM"
+    risk_value: 0.5
+    applicable_root_causes:
+      - "CODE_REGRESSION"
+      - "DEPLOYMENT_ERROR"
+    description: "Roll back to the previous stable deployment revision"
+    parameters:
+      target: "deployment"
+
+  - id: "RB-003"
+    name: "Scale Up Replicas"
+    action_type: "scale_up"
+    risk_level: "LOW"
+    risk_value: 0.25
+    applicable_root_causes:
+      - "RESOURCE_MISCONFIGURATION"
+    description: "Increase replica count to distribute load"
+    parameters:
+      target: "deployment"
+      increment: 1
+
+  - id: "RB-004"
+    name: "Increase Memory Limit"
+    action_type: "increase_memory"
+    risk_level: "MEDIUM"
+    risk_value: 0.5
+    applicable_root_causes:
+      - "RESOURCE_MISCONFIGURATION"
+    description: "Double the memory limit for the container"
+    parameters:
+      target: "deployment"
+      multiplier: 2
+
+  - id: "RB-005"
+    name: "Increase CPU Limit"
+    action_type: "increase_cpu"
+    risk_level: "MEDIUM"
+    risk_value: 0.5
+    applicable_root_causes:
+      - "RESOURCE_MISCONFIGURATION"
+    description: "Double the CPU limit for the container"
+    parameters:
+      target: "deployment"
+      multiplier: 2
+
+  - id: "RB-006"
+    name: "Fix Image Tag"
+    action_type: "fix_image"
+    risk_level: "LOW"
+    risk_value: 0.25
+    applicable_root_causes:
+      - "DEPLOYMENT_ERROR"
+    description: "Revert container image to the last known working tag"
+    parameters:
+      target: "deployment"
+
+  - id: "RB-007"
+    name: "Restart CoreDNS"
+    action_type: "restart_coredns"
+    risk_level: "HIGH"
+    risk_value: 0.75
+    applicable_root_causes:
+      - "DNS_FAILURE"
+    description: "Restart CoreDNS pods to restore cluster DNS"
+    parameters:
+      target: "coredns"
+
+  - id: "RB-008"
+    name: "Collect Diagnostics"
+    action_type: "collect_diagnostics"
+    risk_level: "NONE"
+    risk_value: 0.0
+    applicable_root_causes:
+      - "CONFIG_ERROR"
+      - "CODE_REGRESSION"
+      - "RESOURCE_MISCONFIGURATION"
+      - "DEPLOYMENT_ERROR"
+      - "AUTH_FAILURE"
+      - "DNS_FAILURE"
+    description: "Collect detailed diagnostics for human review (no changes made)"
+    parameters:
+      target: "all"

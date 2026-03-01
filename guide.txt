@@ -1,0 +1,15 @@
+To start everything back up:
+Step 1: Start PostgreSQL
+docker start safekube-postgres
+Step 2: Recreate the Kind cluster
+cd M:\safekube\kubes
+kind create cluster --config kind-config.yaml --name safekube
+Step 3: Recreate namespaces and RBAC
+kubectl create namespace safekube-system
+kubectl create namespace staging
+kubectl apply -f k8s/rbac/read-only-sa.yaml
+kubectl apply -f k8s/rbac/executor-sa.yaml
+Step 4: Redeploy Online Boutique
+kubectl apply -n staging -f https://raw.githubusercontent.com/GoogleCloudPlatform/microservices-demo/main/release/kubernetes-manifests.yaml
+Step 5: Wait for pods
+kubectl wait --for=condition=ready pod --all -n staging --timeout=300s

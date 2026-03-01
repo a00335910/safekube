@@ -1,0 +1,1 @@
+"""SafeKube Explainability Layer - full audit trail for every incident."""

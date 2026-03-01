@@ -1,0 +1,30 @@
+risk_scoring:
+  weights:
+    classifier_uncertainty: 0.12    # w1 (reduced from 0.15)
+    remediation_uncertainty: 0.18   # w2 (reduced from 0.20)
+    action_risk: 0.22               # w3 (reduced from 0.25)
+    blast_radius: 0.13              # w4 (reduced from 0.15)
+    namespace_criticality: 0.13     # w5 (reduced from 0.15)
+    historical_success: 0.10        # w6 (unchanged)
+    cost_impact: 0.12               # w7 (NEW)
+
+  namespace_criticality:
+    staging: 0.2
+    production: 0.8
+    default: 0.5
+
+  tiers:
+    tier1_max: 0.40    # Auto-execute
+    tier2_max: 0.70    # Execute + notify
+    # >= 0.70 = Tier 3: Human approval
+
+  # Cost weights per runbook action type (normalized 0-1)
+  cost_weights:
+    restart: 0.05           # Nearly free - just a pod restart
+    collect_diagnostics: 0.0  # Zero cost
+    scale_up: 0.45          # Adds compute resources
+    increase_memory: 0.35   # Increases resource allocation
+    increase_cpu: 0.35      # Increases resource allocation
+    rollback: 0.15          # Minor cost - reverts image
+    fix_image: 0.10         # Minor cost - changes image tag
+    restart_coredns: 0.60   # High cost - affects entire cluster DNS
