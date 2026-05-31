@@ -1,0 +1,813 @@
+{
+  "run_id": "pod_pending__frontend__0__956d0d",
+  "schema_version": "1.0",
+  "collected_at": "2026-03-13T01:04:46.878513+00:00",
+  "label": {
+    "fault_type": "pod_pending",
+    "fault_category": "pod",
+    "target_service": "frontend",
+    "target_namespace": "staging",
+    "injection_time": "2026-03-13T01:04:16.307808+00:00",
+    "duration_seconds": 60,
+    "chaos_experiment_name": "sk-pod-pending-33ea76",
+    "chaos_kind": "k8s_api",
+    "severity": "medium",
+    "expected_signals": [],
+    "confidence": 1.0
+  },
+  "metrics_window": {
+    "service": "frontend",
+    "namespace": "staging",
+    "window_start": "2026-03-13T01:04:16.307808+00:00",
+    "window_end": "2026-03-13T01:19:16.307808+00:00",
+    "window_minutes": 15,
+    "pod_metrics": {},
+    "instant_state": {
+      "pod_phase": [],
+      "oom_events": [],
+      "resource_quota_used": [],
+      "resource_quota_hard": [],
+      "hpa_current_replicas": [],
+      "hpa_max_replicas": [],
+      "node_memory_pressure": [],
+      "node_cpu_pressure": [],
+      "node_disk_pressure": []
+    },
+    "pre_fault_baseline": {
+      "metrics": {
+        "service": "frontend",
+        "namespace": "staging",
+        "window_start": "2026-03-13T00:59:16.307874+00:00",
+        "window_end": "2026-03-13T01:04:16.307874+00:00",
+        "window_minutes": 5,
+        "pod_metrics": {},
+        "instant_state": {
+          "pod_phase": [],
+          "oom_events": [],
+          "resource_quota_used": [],
+          "resource_quota_hard": [],
+          "hpa_current_replicas": [],
+          "hpa_max_replicas": [],
+          "node_memory_pressure": [],
+          "node_cpu_pressure": [],
+          "node_disk_pressure": []
+        }
+      },
+      "events": {
+        "service": "frontend",
+        "namespace": "staging",
+        "window_seconds": 300,
+        "events": [],
+        "reason_counts": {},
+        "fault_hints": [],
+        "warning_event_count": 0,
+        "total_event_count": 0,
+        "dominant_reason": null
+      },
+      "captured_at": "2026-03-13T01:04:16.344919+00:00"
+    }
+  },
+  "logs": {
+    "service": "frontend",
+    "namespace": "staging",
+    "since_seconds": 120,
+    "pod_logs": {
+      "frontend-7956f666f9-sqv8k": {
+        "total_lines": 500,
+        "classified_lines": [
+          {
+            "line": "{\"http.req.id\":\"9b9fb03e-772d-429a-9a95-032c5c40bccb\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart/checkout\",\"message\":\"order placed\",\"order\":\"7aa11e24-1e78-11f1-8a28-22efd8adb35d\",\"session\":\"e4727ffa-6a56-4909-a084-8c46ab5f7e98\",\"severity\":\"info\",\"timestamp\":\"2026-03-13T01:03:42.759690022Z\"}",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"9b9fb03e-772d-429a-9a95-032c5c40bccb\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart/checkout\",\"http.resp.bytes\":6834,\"http.resp.status\":200,\"http.resp.took_ms\":17,\"message\":\"request complete\",\"session\":\"e4727ffa-6a56-4909-a084-8c46ab5f7e98\",\"severity\":\"debug\",\"timestamp\":\"2026-03-1",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"8b6fe878-183d-4082-b5ec-dc6231152bb3\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"request started\",\"session\":\"48fb8272-2e23-4ad6-87ba-be48646c29a5\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:03:42.8215047Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"currency\":\"GBP\",\"http.req.id\":\"884f0d1a-ba80-4d2a-b943-d63d98d3f50a\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/66VCHSJNUP\",\"id\":\"66VCHSJNUP\",\"message\":\"serving product page\",\"session\":\"d02d51a6-b7f6-465b-a02c-5842c45d1438\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:03:43.072840366Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"0710ae0e-a691-43a4-9edc-651b5e1909d3\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/6E92ZMYYFZ\",\"message\":\"request started\",\"session\":\"48fb8272-2e23-4ad6-87ba-be48646c29a5\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:03:46.048040351Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"466b69f3-7d32-4032-a4ad-32afdb1f5f0a\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"request started\",\"session\":\"48fb8272-2e23-4ad6-87ba-be48646c29a5\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:03:46.063413315Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"466b69f3-7d32-4032-a4ad-32afdb1f5f0a\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"view user cart\",\"session\":\"48fb8272-2e23-4ad6-87ba-be48646c29a5\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:03:46.063460136Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"466b69f3-7d32-4032-a4ad-32afdb1f5f0a\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"http.resp.bytes\":22184,\"http.resp.status\":200,\"http.resp.took_ms\":16,\"message\":\"request complete\",\"session\":\"48fb8272-2e23-4ad6-87ba-be48646c29a5\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:03:4",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"82126425-4ae0-4014-860a-ed1db9520dce\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/0PUK6V6EV0\",\"message\":\"request started\",\"session\":\"9132b52a-5c51-4a37-af6b-16c7d9590364\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:03:46.861518599Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"currency\":\"GBP\",\"http.req.id\":\"82126425-4ae0-4014-860a-ed1db9520dce\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/0PUK6V6EV0\",\"id\":\"0PUK6V6EV0\",\"message\":\"serving product page\",\"session\":\"9132b52a-5c51-4a37-af6b-16c7d9590364\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:03:46.861598003Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"82126425-4ae0-4014-860a-ed1db9520dce\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/0PUK6V6EV0\",\"http.resp.bytes\":8048,\"http.resp.status\":200,\"http.resp.took_ms\":10,\"message\":\"request complete\",\"session\":\"9132b52a-5c51-4a37-af6b-16c7d9590364\",\"severity\":\"debug\",\"timestamp\":\"2026-",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"currency\":\"GBP\",\"http.req.id\":\"12423170-219e-49ae-a5b9-87300ca7f976\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/6E92ZMYYFZ\",\"id\":\"6E92ZMYYFZ\",\"message\":\"serving product page\",\"session\":\"0f3ce5f5-0b4f-4001-af56-d1f154b61b70\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:03:52.751924018Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"1fa23bbe-10bc-4108-9317-13b2bb329445\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/2ZYFJ3GM2N\",\"http.resp.bytes\":8000,\"http.resp.status\":200,\"http.resp.took_ms\":9,\"message\":\"request complete\",\"session\":\"4adce3ec-dcbc-4b38-8c8b-d370f281c4ec\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"d84a2915-ccea-4d8d-b957-06f0330271b5\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"message\":\"ENV_PLATFORM is: local\",\"session\":\"5e2aa9b5-ea06-4e4b-88aa-926345c048c8\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:03:58.837205009Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"f0e6fc9a-52dd-4d0b-a626-c5857ab88ea0\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/66VCHSJNUP\",\"message\":\"request started\",\"session\":\"a64d3497-554b-4bb9-b4d6-41a548bfea8e\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:00.791506401Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"currency\":\"GBP\",\"http.req.id\":\"d85e4dc2-96c0-4c70-88fe-4e5f0ccecd09\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/L9ECAV7KIM\",\"id\":\"L9ECAV7KIM\",\"message\":\"serving product page\",\"session\":\"a64d3497-554b-4bb9-b4d6-41a548bfea8e\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:05.264297051Z\"}",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"currency\":\"GBP\",\"http.req.id\":\"ea1d2daf-2236-40a0-8b21-7a166397501d\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/OLJCESPC7Z\",\"id\":\"OLJCESPC7Z\",\"message\":\"serving product page\",\"session\":\"a64d3497-554b-4bb9-b4d6-41a548bfea8e\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:07.940108723Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"0b21f4d8-23ef-4298-b0a7-527028190587\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"request started\",\"session\":\"5e2aa9b5-ea06-4e4b-88aa-926345c048c8\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:10.874326268Z\"}",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"0b21f4d8-23ef-4298-b0a7-527028190587\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"view user cart\",\"session\":\"5e2aa9b5-ea06-4e4b-88aa-926345c048c8\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:10.874386765Z\"}",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"0b21f4d8-23ef-4298-b0a7-527028190587\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"http.resp.bytes\":20729,\"http.resp.status\":200,\"http.resp.took_ms\":14,\"message\":\"request complete\",\"session\":\"5e2aa9b5-ea06-4e4b-88aa-926345c048c8\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:1",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"b51e403e-067c-4fc3-8036-b757defcf1be\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/LS4PSXUNUM\",\"message\":\"request started\",\"session\":\"48fb8272-2e23-4ad6-87ba-be48646c29a5\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:10.961541369Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"currency\":\"USD\",\"http.req.id\":\"b51e403e-067c-4fc3-8036-b757defcf1be\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/LS4PSXUNUM\",\"id\":\"LS4PSXUNUM\",\"message\":\"serving product page\",\"session\":\"48fb8272-2e23-4ad6-87ba-be48646c29a5\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:10.961603068Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"b51e403e-067c-4fc3-8036-b757defcf1be\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/LS4PSXUNUM\",\"http.resp.bytes\":8031,\"http.resp.status\":200,\"http.resp.took_ms\":10,\"message\":\"request complete\",\"session\":\"48fb8272-2e23-4ad6-87ba-be48646c29a5\",\"severity\":\"debug\",\"timestamp\":\"2026-",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"b409a974-66f2-4455-9396-f77f2f31534e\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"view user cart\",\"session\":\"9132b52a-5c51-4a37-af6b-16c7d9590364\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:14.250039966Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"7a430ec6-fc7e-466e-880e-93d0bb92460a\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"view user cart\",\"session\":\"e4727ffa-6a56-4909-a084-8c46ab5f7e98\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:15.917914429Z\"}",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"0c4f3410-5736-4ba4-976d-4ec2cae1d5b1\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart\",\"message\":\"adding to cart\",\"product\":\"OLJCESPC7Z\",\"quantity\":1,\"session\":\"48fb8272-2e23-4ad6-87ba-be48646c29a5\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:17.764019815Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"288b15e6-0d2b-44b9-9353-7aac75500071\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/L9ECAV7KIM\",\"message\":\"request started\",\"session\":\"4adce3ec-dcbc-4b38-8c8b-d370f281c4ec\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:18.024078003Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"currency\":\"GBP\",\"http.req.id\":\"288b15e6-0d2b-44b9-9353-7aac75500071\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/L9ECAV7KIM\",\"id\":\"L9ECAV7KIM\",\"message\":\"serving product page\",\"session\":\"4adce3ec-dcbc-4b38-8c8b-d370f281c4ec\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:18.024162206Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"288b15e6-0d2b-44b9-9353-7aac75500071\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/L9ECAV7KIM\",\"http.resp.bytes\":8044,\"http.resp.status\":200,\"http.resp.took_ms\":12,\"message\":\"request complete\",\"session\":\"4adce3ec-dcbc-4b38-8c8b-d370f281c4ec\",\"severity\":\"debug\",\"timestamp\":\"2026-",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"currency\":\"USD\",\"http.req.id\":\"76545404-3016-4098-b2dc-4718fbc7da1d\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/66VCHSJNUP\",\"id\":\"66VCHSJNUP\",\"message\":\"serving product page\",\"session\":\"e4727ffa-6a56-4909-a084-8c46ab5f7e98\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:18.585188429Z\"}",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"curr.new\":\"TRY\",\"curr.old\":\"CAD\",\"http.req.id\":\"82091ca3-d689-4767-ada2-49f17b00eab5\",\"http.req.method\":\"POST\",\"http.req.path\":\"/setCurrency\",\"message\":\"setting currency\",\"session\":\"bbc8a5fe-4f53-45ce-a4da-c9b320c260dc\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:20.694297327Z\"}",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"82ebf5df-8c53-4164-8d2d-ed306426e488\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"view user cart\",\"session\":\"e4727ffa-6a56-4909-a084-8c46ab5f7e98\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:22.050285153Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"bf2ef398-57a3-4503-b4e1-3f309f967604\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"message\":\"request started\",\"session\":\"a64d3497-554b-4bb9-b4d6-41a548bfea8e\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:23.338040066Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"currency\":\"USD\",\"http.req.id\":\"bf2ef398-57a3-4503-b4e1-3f309f967604\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"message\":\"home\",\"session\":\"a64d3497-554b-4bb9-b4d6-41a548bfea8e\",\"severity\":\"info\",\"timestamp\":\"2026-03-13T01:04:23.338086025Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"bf2ef398-57a3-4503-b4e1-3f309f967604\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"message\":\"ENV_PLATFORM is: local\",\"session\":\"a64d3497-554b-4bb9-b4d6-41a548bfea8e\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:23.353104546Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"bf2ef398-57a3-4503-b4e1-3f309f967604\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"http.resp.bytes\":10589,\"http.resp.status\":200,\"http.resp.took_ms\":17,\"message\":\"request complete\",\"session\":\"a64d3497-554b-4bb9-b4d6-41a548bfea8e\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:23.35",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"51401247-0caa-4906-824f-a4f0742b0863\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/66VCHSJNUP\",\"message\":\"request started\",\"session\":\"bbc8a5fe-4f53-45ce-a4da-c9b320c260dc\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:23.904675512Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"currency\":\"TRY\",\"http.req.id\":\"51401247-0caa-4906-824f-a4f0742b0863\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/66VCHSJNUP\",\"id\":\"66VCHSJNUP\",\"message\":\"serving product page\",\"session\":\"bbc8a5fe-4f53-45ce-a4da-c9b320c260dc\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:23.904734025Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"51401247-0caa-4906-824f-a4f0742b0863\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/66VCHSJNUP\",\"http.resp.bytes\":8032,\"http.resp.status\":200,\"http.resp.took_ms\":9,\"message\":\"request complete\",\"session\":\"bbc8a5fe-4f53-45ce-a4da-c9b320c260dc\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"9827055f-0034-4a93-aaba-678bfbd93822\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/66VCHSJNUP\",\"message\":\"request started\",\"session\":\"4adce3ec-dcbc-4b38-8c8b-d370f281c4ec\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:24.12675503Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"e4fbd30a-fefc-4a21-a401-59237df549c1\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/9SIQT8TOJO\",\"message\":\"request started\",\"session\":\"e4727ffa-6a56-4909-a084-8c46ab5f7e98\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:26.423890508Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"currency\":\"USD\",\"http.req.id\":\"e4fbd30a-fefc-4a21-a401-59237df549c1\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/9SIQT8TOJO\",\"id\":\"9SIQT8TOJO\",\"message\":\"serving product page\",\"session\":\"e4727ffa-6a56-4909-a084-8c46ab5f7e98\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:26.423958739Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"e4fbd30a-fefc-4a21-a401-59237df549c1\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/9SIQT8TOJO\",\"http.resp.bytes\":8059,\"http.resp.status\":200,\"http.resp.took_ms\":8,\"message\":\"request complete\",\"session\":\"e4727ffa-6a56-4909-a084-8c46ab5f7e98\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"c9030503-6bad-4495-8376-9c37cbcb4f74\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/0PUK6V6EV0\",\"message\":\"request started\",\"session\":\"7c21d294-b395-43ee-93c4-c6507fe67692\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:30.562650492Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"currency\":\"GBP\",\"http.req.id\":\"c9030503-6bad-4495-8376-9c37cbcb4f74\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/0PUK6V6EV0\",\"id\":\"0PUK6V6EV0\",\"message\":\"serving product page\",\"session\":\"7c21d294-b395-43ee-93c4-c6507fe67692\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:30.562741759Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"c9030503-6bad-4495-8376-9c37cbcb4f74\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/0PUK6V6EV0\",\"http.resp.bytes\":8015,\"http.resp.status\":200,\"http.resp.took_ms\":11,\"message\":\"request complete\",\"session\":\"7c21d294-b395-43ee-93c4-c6507fe67692\",\"severity\":\"debug\",\"timestamp\":\"2026-",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"f9c5511d-26c0-4361-b545-6d168ce6067b\",\"http.req.method\":\"GET\",\"http.req.path\":\"/_healthz\",\"http.resp.bytes\":2,\"http.resp.status\":200,\"http.resp.took_ms\":0,\"message\":\"request complete\",\"session\":\"x-liveness-probe\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:33.174341401Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"ce5d5677-459a-4549-872b-773d63b8bcef\",\"http.req.method\":\"GET\",\"http.req.path\":\"/_healthz\",\"message\":\"request started\",\"session\":\"x-readiness-probe\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:33.17429441Z\"}",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"854db035-2e2b-4b6a-88a0-05f331801230\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"view user cart\",\"session\":\"7c21d294-b395-43ee-93c4-c6507fe67692\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:33.8795503Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"668cd9f4-603b-4017-b6e0-9af1566b3e17\",\"http.req.method\":\"POST\",\"http.req.path\":\"/setCurrency\",\"message\":\"request started\",\"session\":\"d02d51a6-b7f6-465b-a02c-5842c45d1438\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:34.45784232Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"curr.new\":\"JPY\",\"curr.old\":\"USD\",\"http.req.id\":\"668cd9f4-603b-4017-b6e0-9af1566b3e17\",\"http.req.method\":\"POST\",\"http.req.path\":\"/setCurrency\",\"message\":\"setting currency\",\"session\":\"d02d51a6-b7f6-465b-a02c-5842c45d1438\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:34.457988673Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"668cd9f4-603b-4017-b6e0-9af1566b3e17\",\"http.req.method\":\"POST\",\"http.req.path\":\"/setCurrency\",\"http.resp.bytes\":0,\"http.resp.status\":302,\"http.resp.took_ms\":0,\"message\":\"request complete\",\"session\":\"d02d51a6-b7f6-465b-a02c-5842c45d1438\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:0",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"3859ba58-3414-496a-aa24-fe333873dab3\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"view user cart\",\"session\":\"0f3ce5f5-0b4f-4001-af56-d1f154b61b70\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:38.705006545Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"5057a59d-2ce2-4fdd-bf29-1ccd102d3609\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"http.resp.bytes\":10619,\"http.resp.status\":200,\"http.resp.took_ms\":5168,\"message\":\"request complete\",\"session\":\"4adce3ec-dcbc-4b38-8c8b-d370f281c4ec\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:38.",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"5c19ddcf-eb70-46a0-ab37-66a3569454b6\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart\",\"message\":\"request started\",\"session\":\"48fb8272-2e23-4ad6-87ba-be48646c29a5\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:43.502266484Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"5c19ddcf-eb70-46a0-ab37-66a3569454b6\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart\",\"message\":\"adding to cart\",\"product\":\"9SIQT8TOJO\",\"quantity\":6,\"session\":\"48fb8272-2e23-4ad6-87ba-be48646c29a5\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:43.502361599Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"5c19ddcf-eb70-46a0-ab37-66a3569454b6\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart\",\"http.resp.bytes\":0,\"http.resp.status\":302,\"http.resp.took_ms\":1,\"message\":\"request complete\",\"session\":\"48fb8272-2e23-4ad6-87ba-be48646c29a5\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:43.50",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"4e72997e-73d7-4c97-bc16-3dbcaa469551\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"request started\",\"session\":\"48fb8272-2e23-4ad6-87ba-be48646c29a5\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:43.504860576Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"4e72997e-73d7-4c97-bc16-3dbcaa469551\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"view user cart\",\"session\":\"48fb8272-2e23-4ad6-87ba-be48646c29a5\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T01:04:43.504899241Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          }
+        ],
+        "signal_counts": {
+          "permission_denied": 26,
+          "resource_exhausted": 10,
+          "http_5xx": 23
+        },
+        "error_line_count": 0,
+        "warning_line_count": 0
+      }
+    },
+    "aggregate_signals": {
+      "permission_denied": 26,
+      "resource_exhausted": 10,
+      "http_5xx": 23
+    },
+    "dominant_signal": "permission_denied"
+  },
+  "events": {
+    "service": "frontend",
+    "namespace": "staging",
+    "window_seconds": 120,
+    "events": [],
+    "reason_counts": {},
+    "fault_hints": [],
+    "warning_event_count": 0,
+    "total_event_count": 0,
+    "dominant_reason": null
+  },
+  "dependency_impact": {
+    "faulted_service": "frontend",
+    "namespace": "staging",
+    "timestamp": "2026-03-13T01:04:46.878044+00:00",
+    "all_service_health": {
+      "adservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "cartservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "checkoutservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "currencyservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "emailservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "frontend": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "loadgenerator": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "opentelemetry-collector": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "paymentservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "productcatalogservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "recommendationservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "redis-cart": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "shippingservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      }
+    },
+    "pod_states": {
+      "adservice": [
+        {
+          "pod_name": "adservice-7df7dbd57d-rntwb",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "cartservice": [
+        {
+          "pod_name": "cartservice-8664465f9b-m2skz",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 15
+            }
+          ]
+        }
+      ],
+      "checkoutservice": [
+        {
+          "pod_name": "checkoutservice-847ffb7589-bh24b",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 15
+            }
+          ]
+        }
+      ],
+      "currencyservice": [
+        {
+          "pod_name": "currencyservice-7964fc85c4-tstdz",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "emailservice": [
+        {
+          "pod_name": "emailservice-7699fd699b-c99h9",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "frontend": [
+        {
+          "pod_name": "frontend-7956f666f9-sqv8k",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 14
+            }
+          ]
+        }
+      ],
+      "loadgenerator": [
+        {
+          "pod_name": "loadgenerator-86977b998-q2zsn",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "main",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "opentelemetry-collector": [
+        {
+          "pod_name": "opentelemetry-collector-668fd685c-x654n",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "collector",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "paymentservice": [
+        {
+          "pod_name": "paymentservice-59c49df799-kptxl",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 17
+            }
+          ]
+        }
+      ],
+      "productcatalogservice": [
+        {
+          "pod_name": "productcatalogservice-6c46b9d887-fhlch",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 15
+            }
+          ]
+        }
+      ],
+      "recommendationservice": [
+        {
+          "pod_name": "recommendationservice-77c6ffdc69-nx6ks",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "redis-cart": [
+        {
+          "pod_name": "redis-cart-558f8d8d44-sl6z5",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "redis",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "shippingservice": [
+        {
+          "pod_name": "shippingservice-79fdd87ff5-56xkl",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ]
+    },
+    "direct_dependencies": [
+      "productcatalogservice",
+      "currencyservice",
+      "cartservice",
+      "recommendationservice",
+      "shippingservice",
+      "checkoutservice",
+      "adservice"
+    ],
+    "upstream_dependents": [],
+    "impacted_services": {},
+    "cascade_depth": 0
+  }
+}

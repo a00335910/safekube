@@ -34,6 +34,10 @@ class Settings(BaseSettings):
     risk_tier1_threshold: float = Field(default=0.40)
     risk_tier2_threshold: float = Field(default=0.70)
 
+    # Observability backends
+    prometheus_url: str = Field(default="http://localhost:9090")
+    loki_url: str = Field(default="http://localhost:3100")
+
     # OpenAI
     openai_api_key: str = Field(default="")
 

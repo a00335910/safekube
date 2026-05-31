@@ -1,0 +1,1317 @@
+{
+  "run_id": "worker_thread_exhaustion__paymentservice__0__0867a3",
+  "schema_version": "1.0",
+  "collected_at": "2026-03-14T22:17:21.983152+00:00",
+  "label": {
+    "fault_type": "worker_thread_exhaustion",
+    "fault_category": "resource",
+    "target_service": "paymentservice",
+    "target_namespace": "staging",
+    "injection_time": "2026-03-14T22:15:51.320644+00:00",
+    "duration_seconds": 60,
+    "chaos_experiment_name": "sk-worker-thread-exhaustion-d28120",
+    "chaos_kind": "StressChaos",
+    "severity": "high",
+    "expected_signals": [
+      "thread_exhaustion",
+      "timeout"
+    ],
+    "confidence": 1.0
+  },
+  "metrics_window": {
+    "service": "paymentservice",
+    "namespace": "staging",
+    "window_start": "2026-03-14T22:13:51.320644+00:00",
+    "window_end": "2026-03-14T22:18:51.320644+00:00",
+    "window_minutes": 5,
+    "pod_metrics": {
+      "paymentservice-59c49df799-jmrbt": {
+        "cpu_usage_millicores": {
+          "min": 0.45402273500032175,
+          "max": 116.24073350305176,
+          "mean": 41.290455594051686,
+          "last": 16.636209131976255,
+          "trend": 16.080687462634362,
+          "samples": 20
+        },
+        "memory_working_set_mib": {
+          "min": 22.328125,
+          "max": 29.98046875,
+          "mean": 23.861979166666668,
+          "last": 22.51953125,
+          "trend": 0.09765625,
+          "samples": 21
+        },
+        "memory_rss_mib": {
+          "min": 20.3203125,
+          "max": 22.78125,
+          "mean": 20.8515625,
+          "last": 20.4765625,
+          "trend": 0.0625,
+          "samples": 21
+        },
+        "restart_count": {
+          "min": 4.0,
+          "max": 4.0,
+          "mean": 4.0,
+          "last": 4.0,
+          "trend": 0.0,
+          "samples": 21
+        },
+        "restart_rate_10m": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "last": 0.0,
+          "trend": 0.0,
+          "samples": 21
+        },
+        "network_rx_bytes": {
+          "min": 61.75218977262267,
+          "max": 265.6734626359538,
+          "mean": 206.12086262797797,
+          "last": 61.75218977262267,
+          "trend": -150.4033585886731,
+          "samples": 21
+        },
+        "network_tx_bytes": {
+          "min": 49.388900165700086,
+          "max": 238.54472519746906,
+          "mean": 172.38526880545004,
+          "last": 49.388900165700086,
+          "trend": -119.56617591359762,
+          "samples": 21
+        },
+        "network_rx_errors": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "last": 0.0,
+          "trend": 0.0,
+          "samples": 21
+        },
+        "network_tx_errors": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "last": 0.0,
+          "trend": 0.0,
+          "samples": 21
+        }
+      }
+    },
+    "instant_state": {
+      "pod_phase": [
+        {
+          "metric": {
+            "__name__": "kube_pod_status_phase",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "staging",
+            "phase": "Pending",
+            "pod": "paymentservice-59c49df799-jmrbt",
+            "service": "prometheus-stack-kube-state-metrics",
+            "uid": "d5ab166e-5eb0-4842-ab1c-4ac2d6f649ac"
+          },
+          "value": [
+            1773526641.932,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_pod_status_phase",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "staging",
+            "phase": "Succeeded",
+            "pod": "paymentservice-59c49df799-jmrbt",
+            "service": "prometheus-stack-kube-state-metrics",
+            "uid": "d5ab166e-5eb0-4842-ab1c-4ac2d6f649ac"
+          },
+          "value": [
+            1773526641.932,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_pod_status_phase",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "staging",
+            "phase": "Failed",
+            "pod": "paymentservice-59c49df799-jmrbt",
+            "service": "prometheus-stack-kube-state-metrics",
+            "uid": "d5ab166e-5eb0-4842-ab1c-4ac2d6f649ac"
+          },
+          "value": [
+            1773526641.932,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_pod_status_phase",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "staging",
+            "phase": "Unknown",
+            "pod": "paymentservice-59c49df799-jmrbt",
+            "service": "prometheus-stack-kube-state-metrics",
+            "uid": "d5ab166e-5eb0-4842-ab1c-4ac2d6f649ac"
+          },
+          "value": [
+            1773526641.932,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_pod_status_phase",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "staging",
+            "phase": "Running",
+            "pod": "paymentservice-59c49df799-jmrbt",
+            "service": "prometheus-stack-kube-state-metrics",
+            "uid": "d5ab166e-5eb0-4842-ab1c-4ac2d6f649ac"
+          },
+          "value": [
+            1773526641.932,
+            "1"
+          ]
+        }
+      ],
+      "oom_events": [],
+      "resource_quota_used": [],
+      "resource_quota_hard": [],
+      "hpa_current_replicas": [],
+      "hpa_max_replicas": [],
+      "node_memory_pressure": [
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "MemoryPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker3",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773526641.975,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "MemoryPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-control-plane",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773526641.975,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "MemoryPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker2",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773526641.975,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "MemoryPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773526641.975,
+            "0"
+          ]
+        }
+      ],
+      "node_cpu_pressure": [
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "PIDPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker3",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773526641.977,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "PIDPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-control-plane",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773526641.977,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "PIDPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker2",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773526641.977,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "PIDPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773526641.977,
+            "0"
+          ]
+        }
+      ],
+      "node_disk_pressure": [
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "DiskPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker3",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773526641.98,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "DiskPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-control-plane",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773526641.98,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "DiskPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker2",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773526641.98,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "DiskPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773526641.98,
+            "0"
+          ]
+        }
+      ]
+    },
+    "pre_fault_baseline": {
+      "metrics": {
+        "service": "paymentservice",
+        "namespace": "staging",
+        "window_start": "2026-03-14T22:10:51.320683+00:00",
+        "window_end": "2026-03-14T22:15:51.320683+00:00",
+        "window_minutes": 5,
+        "pod_metrics": {
+          "paymentservice-59c49df799-jmrbt": {
+            "cpu_usage_millicores": {
+              "min": 0.45402273500032175,
+              "max": 0.626560443096606,
+              "mean": 0.5408807721520869,
+              "last": 0.4624715836084363,
+              "trend": -0.06744683744419355,
+              "samples": 21
+            },
+            "memory_working_set_mib": {
+              "min": 22.25,
+              "max": 22.421875,
+              "mean": 22.329799107142858,
+              "last": 22.3984375,
+              "trend": 0.1484375,
+              "samples": 21
+            },
+            "memory_rss_mib": {
+              "min": 20.2421875,
+              "max": 20.4140625,
+              "mean": 20.321056547619047,
+              "last": 20.390625,
+              "trend": 0.1484375,
+              "samples": 21
+            },
+            "restart_count": {
+              "min": 4.0,
+              "max": 4.0,
+              "mean": 4.0,
+              "last": 4.0,
+              "trend": 0.0,
+              "samples": 21
+            },
+            "restart_rate_10m": {
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "last": 0.0,
+              "trend": 0.0,
+              "samples": 21
+            },
+            "network_rx_bytes": {
+              "min": 198.26277911198787,
+              "max": 246.01142857142858,
+              "mean": 226.59995580501644,
+              "last": 213.2911332249817,
+              "trend": -1.8178216227834127,
+              "samples": 21
+            },
+            "network_tx_bytes": {
+              "min": 157.2000677826381,
+              "max": 197.89714285714285,
+              "mean": 179.77468235576544,
+              "last": 167.49831294611883,
+              "trend": -1.914117780455939,
+              "samples": 21
+            },
+            "network_rx_errors": {
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "last": 0.0,
+              "trend": 0.0,
+              "samples": 21
+            },
+            "network_tx_errors": {
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "last": 0.0,
+              "trend": 0.0,
+              "samples": 21
+            }
+          }
+        },
+        "instant_state": {
+          "pod_phase": [
+            {
+              "metric": {
+                "__name__": "kube_pod_status_phase",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "staging",
+                "phase": "Pending",
+                "pod": "paymentservice-59c49df799-jmrbt",
+                "service": "prometheus-stack-kube-state-metrics",
+                "uid": "d5ab166e-5eb0-4842-ab1c-4ac2d6f649ac"
+              },
+              "value": [
+                1773526551.551,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_pod_status_phase",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "staging",
+                "phase": "Succeeded",
+                "pod": "paymentservice-59c49df799-jmrbt",
+                "service": "prometheus-stack-kube-state-metrics",
+                "uid": "d5ab166e-5eb0-4842-ab1c-4ac2d6f649ac"
+              },
+              "value": [
+                1773526551.551,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_pod_status_phase",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "staging",
+                "phase": "Failed",
+                "pod": "paymentservice-59c49df799-jmrbt",
+                "service": "prometheus-stack-kube-state-metrics",
+                "uid": "d5ab166e-5eb0-4842-ab1c-4ac2d6f649ac"
+              },
+              "value": [
+                1773526551.551,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_pod_status_phase",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "staging",
+                "phase": "Unknown",
+                "pod": "paymentservice-59c49df799-jmrbt",
+                "service": "prometheus-stack-kube-state-metrics",
+                "uid": "d5ab166e-5eb0-4842-ab1c-4ac2d6f649ac"
+              },
+              "value": [
+                1773526551.551,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_pod_status_phase",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "staging",
+                "phase": "Running",
+                "pod": "paymentservice-59c49df799-jmrbt",
+                "service": "prometheus-stack-kube-state-metrics",
+                "uid": "d5ab166e-5eb0-4842-ab1c-4ac2d6f649ac"
+              },
+              "value": [
+                1773526551.551,
+                "1"
+              ]
+            }
+          ],
+          "oom_events": [],
+          "resource_quota_used": [],
+          "resource_quota_hard": [],
+          "hpa_current_replicas": [],
+          "hpa_max_replicas": [],
+          "node_memory_pressure": [
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "MemoryPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker3",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773526551.571,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "MemoryPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-control-plane",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773526551.571,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "MemoryPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker2",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773526551.571,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "MemoryPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773526551.571,
+                "0"
+              ]
+            }
+          ],
+          "node_cpu_pressure": [
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "PIDPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker3",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773526551.582,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "PIDPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-control-plane",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773526551.582,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "PIDPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker2",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773526551.582,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "PIDPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773526551.582,
+                "0"
+              ]
+            }
+          ],
+          "node_disk_pressure": [
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "DiskPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker3",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773526551.584,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "DiskPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-control-plane",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773526551.584,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "DiskPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker2",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773526551.584,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "DiskPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773526551.584,
+                "0"
+              ]
+            }
+          ]
+        }
+      },
+      "events": {
+        "service": "paymentservice",
+        "namespace": "staging",
+        "window_seconds": 300,
+        "events": [],
+        "reason_counts": {},
+        "fault_hints": [],
+        "warning_event_count": 0,
+        "total_event_count": 0,
+        "dominant_reason": null
+      },
+      "captured_at": "2026-03-14T22:15:51.587157+00:00"
+    }
+  },
+  "logs": {
+    "service": "paymentservice",
+    "namespace": "staging",
+    "since_seconds": 180,
+    "pod_logs": {
+      "paymentservice-59c49df799-jmrbt": {
+        "total_lines": 40,
+        "classified_lines": [
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773526500310,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"EUR\\\",\\\"units\\\":\\\"17\\\",\\\"nanos\\\":664750111},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"442",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773526500311,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-charge\",\"message\":\"Transaction processed: visa ending 8259     Amount: EUR17.664750111\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773526503577,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"JPY\\\",\\\"units\\\":\\\"24360\\\",\\\"nanos\\\":930562314},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773526503577,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-charge\",\"message\":\"Transaction processed: visa ending 8844     Amount: JPY24360.930562314\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773526513168,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"USD\\\",\\\"units\\\":\\\"472\\\",\\\"nanos\\\":780000000},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"40",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773526515998,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"GBP\\\",\\\"units\\\":\\\"307\\\",\\\"nanos\\\":12900474},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"445",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773526579903,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"CAD\\\",\\\"units\\\":\\\"2067\\\",\\\"nanos\\\":551320665},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"4",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773526585103,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"TRY\\\",\\\"units\\\":\\\"5027\\\",\\\"nanos\\\":888398973},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"4",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773526585103,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-charge\",\"message\":\"Transaction processed: visa ending 4316     Amount: TRY5027.888398973\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773526586403,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"JPY\\\",\\\"units\\\":\\\"5475\\\",\\\"nanos\\\":283502974},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"4",
+            "signals": [
+              "permission_denied",
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773526586403,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-charge\",\"message\":\"Transaction processed: visa ending 1936     Amount: JPY5475.283502974\"}",
+            "signals": [
+              "permission_denied",
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773526597102,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"JPY\\\",\\\"units\\\":\\\"5475\\\",\\\"nanos\\\":283502974},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"4",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773526597102,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-charge\",\"message\":\"Transaction processed: visa ending 9074     Amount: JPY5475.283502974\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773526599502,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"EUR\\\",\\\"units\\\":\\\"1122\\\",\\\"nanos\\\":379478113},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"4",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773526599502,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-charge\",\"message\":\"Transaction processed: visa ending 3748     Amount: EUR1122.379478113\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773526602302,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"EUR\\\",\\\"units\\\":\\\"1785\\\",\\\"nanos\\\":953118106},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"4",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773526602302,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-charge\",\"message\":\"Transaction processed: visa ending 4012     Amount: EUR1785.953118106\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773526638501,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"EUR\\\",\\\"units\\\":\\\"32\\\",\\\"nanos\\\":233524990},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"464",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          }
+        ],
+        "signal_counts": {
+          "permission_denied": 6,
+          "http_5xx": 14
+        },
+        "error_line_count": 0,
+        "warning_line_count": 0
+      }
+    },
+    "aggregate_signals": {
+      "permission_denied": 6,
+      "http_5xx": 14
+    },
+    "dominant_signal": "http_5xx"
+  },
+  "events": {
+    "service": "paymentservice",
+    "namespace": "staging",
+    "window_seconds": 180,
+    "events": [],
+    "reason_counts": {},
+    "fault_hints": [],
+    "warning_event_count": 0,
+    "total_event_count": 0,
+    "dominant_reason": null
+  },
+  "dependency_impact": {
+    "faulted_service": "paymentservice",
+    "namespace": "staging",
+    "timestamp": "2026-03-14T22:17:21.970389+00:00",
+    "all_service_health": {
+      "adservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "cartservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "checkoutservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "currencyservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "emailservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "frontend": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "loadgenerator": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "opentelemetry-collector": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "paymentservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "productcatalogservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "recommendationservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "redis-cart": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "shippingservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      }
+    },
+    "pod_states": {
+      "adservice": [
+        {
+          "pod_name": "adservice-7df7dbd57d-rntwb",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 3
+            }
+          ]
+        }
+      ],
+      "cartservice": [
+        {
+          "pod_name": "cartservice-8664465f9b-fbxsb",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 1
+            }
+          ]
+        }
+      ],
+      "checkoutservice": [
+        {
+          "pod_name": "checkoutservice-847ffb7589-vbt5s",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 4
+            }
+          ]
+        }
+      ],
+      "currencyservice": [
+        {
+          "pod_name": "currencyservice-7964fc85c4-tstdz",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 3
+            }
+          ]
+        }
+      ],
+      "emailservice": [
+        {
+          "pod_name": "emailservice-7699fd699b-c99h9",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 7
+            }
+          ]
+        }
+      ],
+      "frontend": [
+        {
+          "pod_name": "frontend-7956f666f9-5bmxz",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 7
+            }
+          ]
+        }
+      ],
+      "loadgenerator": [
+        {
+          "pod_name": "loadgenerator-86977b998-xs5d4",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "main",
+              "ready": true,
+              "restart_count": 1
+            }
+          ]
+        }
+      ],
+      "opentelemetry-collector": [
+        {
+          "pod_name": "opentelemetry-collector-668fd685c-x654n",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "collector",
+              "ready": true,
+              "restart_count": 3
+            }
+          ]
+        }
+      ],
+      "paymentservice": [
+        {
+          "pod_name": "paymentservice-59c49df799-jmrbt",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 4
+            }
+          ]
+        }
+      ],
+      "productcatalogservice": [
+        {
+          "pod_name": "productcatalogservice-6c46b9d887-6bbk5",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 5
+            }
+          ]
+        }
+      ],
+      "recommendationservice": [
+        {
+          "pod_name": "recommendationservice-77c6ffdc69-nx6ks",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 11
+            }
+          ]
+        }
+      ],
+      "redis-cart": [
+        {
+          "pod_name": "redis-cart-558f8d8d44-sl6z5",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "redis",
+              "ready": true,
+              "restart_count": 3
+            }
+          ]
+        }
+      ],
+      "shippingservice": [
+        {
+          "pod_name": "shippingservice-79fdd87ff5-56xkl",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 3
+            }
+          ]
+        }
+      ]
+    },
+    "direct_dependencies": [],
+    "upstream_dependents": [
+      "checkoutservice"
+    ],
+    "impacted_services": {},
+    "cascade_depth": 0
+  }
+}

@@ -1,0 +1,875 @@
+{
+  "run_id": "network_bandwidth_limit__checkoutservice__2__80b11f",
+  "schema_version": "1.0",
+  "collected_at": "2026-03-13T18:06:04.014593+00:00",
+  "label": {
+    "fault_type": "network_bandwidth_limit",
+    "fault_category": "network",
+    "target_service": "checkoutservice",
+    "target_namespace": "staging",
+    "injection_time": "2026-03-13T18:02:10.114244+00:00",
+    "duration_seconds": 120,
+    "chaos_experiment_name": "sk-network-bandwidth-limit-cf3e73",
+    "chaos_kind": "NetworkChaos",
+    "severity": "medium",
+    "expected_signals": [
+      "timeout",
+      "network_error"
+    ],
+    "confidence": 1.0
+  },
+  "metrics_window": {
+    "service": "checkoutservice",
+    "namespace": "staging",
+    "window_start": "2026-03-13T18:02:10.114244+00:00",
+    "window_end": "2026-03-13T18:17:10.114244+00:00",
+    "window_minutes": 15,
+    "pod_metrics": {},
+    "instant_state": {
+      "pod_phase": [],
+      "oom_events": [],
+      "resource_quota_used": [],
+      "resource_quota_hard": [],
+      "hpa_current_replicas": [],
+      "hpa_max_replicas": [],
+      "node_memory_pressure": [],
+      "node_cpu_pressure": [],
+      "node_disk_pressure": []
+    },
+    "pre_fault_baseline": {
+      "metrics": {
+        "service": "checkoutservice",
+        "namespace": "staging",
+        "window_start": "2026-03-13T17:57:10.114290+00:00",
+        "window_end": "2026-03-13T18:02:10.114290+00:00",
+        "window_minutes": 5,
+        "pod_metrics": {},
+        "instant_state": {
+          "pod_phase": [],
+          "oom_events": [],
+          "resource_quota_used": [],
+          "resource_quota_hard": [],
+          "hpa_current_replicas": [],
+          "hpa_max_replicas": [],
+          "node_memory_pressure": [],
+          "node_cpu_pressure": [],
+          "node_disk_pressure": []
+        }
+      },
+      "events": {
+        "service": "checkoutservice",
+        "namespace": "staging",
+        "window_seconds": 300,
+        "events": [
+          {
+            "reason": "Unhealthy",
+            "message": "Readiness probe failed: timeout: failed to connect service \"10.244.2.13:5050\" within 1s: context deadline exceeded",
+            "type": "Warning",
+            "count": 240,
+            "age_seconds": 193,
+            "involved_kind": "Pod",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": "readiness_probe_fail"
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-847ffb7589-bh24b: unable to flush ip sets for pod checkoutservice-847ffb7589-bh24b",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 288,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 288,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-847ffb7589-bh24b: unable to flush ip sets for pod checkoutservice-847ffb7589-bh24b",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 287,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 287,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-847ffb7589-bh24b: unable to flush ip sets for pod checkoutservice-847ffb7589-bh24b",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 286,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 286,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-847ffb7589-bh24b: unable to flush ip sets for pod checkoutservice-847ffb7589-bh24b",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 285,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 285,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-847ffb7589-bh24b: unable to flush ip sets for pod checkoutservice-847ffb7589-bh24b",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 284,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 283,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-847ffb7589-bh24b: unable to flush ip sets for pod checkoutservice-847ffb7589-bh24b",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 282,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 282,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-847ffb7589-bh24b: unable to flush ip sets for pod checkoutservice-847ffb7589-bh24b",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 281,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 281,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-847ffb7589-bh24b: unable to flush ip sets for pod checkoutservice-847ffb7589-bh24b",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 280,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 280,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-847ffb7589-bh24b: unable to flush ip sets for pod checkoutservice-847ffb7589-bh24b",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 279,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 279,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-847ffb7589-bh24b: unable to flush ip sets for pod checkoutservice-847ffb7589-bh24b",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 277,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 277,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-847ffb7589-bh24b: unable to flush ip sets for pod checkoutservice-847ffb7589-bh24b",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 274,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 274,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-847ffb7589-bh24b: unable to flush ip sets for pod checkoutservice-847ffb7589-bh24b",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 268,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 268,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-847ffb7589-bh24b: unable to flush ip sets for pod checkoutservice-847ffb7589-bh24b",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 258,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 258,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-847ffb7589-bh24b: unable to flush ip sets for pod checkoutservice-847ffb7589-bh24b",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 237,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 237,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set tc: failed to apply for pod staging/checkoutservice-847ffb7589-bh24b: unable to set tcs for pod checkoutservice-847ffb7589-bh24b",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 196,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 196,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-847ffb7589-bh24b",
+            "fault_hint": null
+          }
+        ],
+        "reason_counts": {
+          "Unhealthy": 240,
+          "Failed": 15,
+          "Updated": 15
+        },
+        "fault_hints": [
+          "readiness_probe_fail",
+          "pod_failure"
+        ],
+        "warning_event_count": 255,
+        "total_event_count": 31,
+        "dominant_reason": "Unhealthy"
+      },
+      "captured_at": "2026-03-13T18:03:31.702102+00:00"
+    }
+  },
+  "logs": {
+    "service": "checkoutservice",
+    "namespace": "staging",
+    "since_seconds": 180,
+    "pod_logs": {
+      "checkoutservice-847ffb7589-bh24b": {
+        "total_lines": 0,
+        "classified_lines": [],
+        "signal_counts": {},
+        "error_line_count": 0,
+        "warning_line_count": 0
+      }
+    },
+    "aggregate_signals": {},
+    "dominant_signal": null
+  },
+  "events": {
+    "service": "checkoutservice",
+    "namespace": "staging",
+    "window_seconds": 180,
+    "events": [
+      {
+        "reason": "Failed",
+        "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-847ffb7589-bh24b: unable to flush ip sets for pod checkoutservice-847ffb7589-bh24b",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 178,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-847ffb7589-bh24b",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 177,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-847ffb7589-bh24b",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-847ffb7589-bh24b: unable to flush ip sets for pod checkoutservice-847ffb7589-bh24b",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 172,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-847ffb7589-bh24b",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 172,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-847ffb7589-bh24b",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-847ffb7589-bh24b: unable to flush ip sets for pod checkoutservice-847ffb7589-bh24b",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 162,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-847ffb7589-bh24b",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 162,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-847ffb7589-bh24b",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-847ffb7589-bh24b: unable to flush ip sets for pod checkoutservice-847ffb7589-bh24b",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 142,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-847ffb7589-bh24b",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 142,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-847ffb7589-bh24b",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-847ffb7589-bh24b: unable to flush ip sets for pod checkoutservice-847ffb7589-bh24b",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 142,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-847ffb7589-bh24b",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 142,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-847ffb7589-bh24b",
+        "fault_hint": null
+      }
+    ],
+    "reason_counts": {
+      "Failed": 5,
+      "Updated": 5
+    },
+    "fault_hints": [
+      "pod_failure"
+    ],
+    "warning_event_count": 5,
+    "total_event_count": 10,
+    "dominant_reason": "Failed"
+  },
+  "dependency_impact": {
+    "faulted_service": "checkoutservice",
+    "namespace": "staging",
+    "timestamp": "2026-03-13T18:04:01.997304+00:00",
+    "all_service_health": {
+      "adservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "cartservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 0,
+        "available_replicas": 0,
+        "degraded": true,
+        "completely_down": true
+      },
+      "checkoutservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 0,
+        "available_replicas": 0,
+        "degraded": true,
+        "completely_down": true
+      },
+      "currencyservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "emailservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "frontend": {
+        "desired_replicas": 1,
+        "ready_replicas": 0,
+        "available_replicas": 0,
+        "degraded": true,
+        "completely_down": true
+      },
+      "loadgenerator": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "opentelemetry-collector": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "paymentservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 0,
+        "available_replicas": 0,
+        "degraded": true,
+        "completely_down": true
+      },
+      "productcatalogservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 0,
+        "available_replicas": 0,
+        "degraded": true,
+        "completely_down": true
+      },
+      "recommendationservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "redis-cart": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "shippingservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      }
+    },
+    "pod_states": {
+      "adservice": [
+        {
+          "pod_name": "adservice-7df7dbd57d-rntwb",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 1
+            }
+          ]
+        }
+      ],
+      "cartservice": [
+        {
+          "pod_name": "cartservice-8664465f9b-m2skz",
+          "phase": "Running",
+          "ready": false,
+          "containers": [
+            {
+              "name": "server",
+              "ready": false,
+              "restart_count": 63,
+              "waiting_reason": "CrashLoopBackOff"
+            }
+          ]
+        }
+      ],
+      "checkoutservice": [
+        {
+          "pod_name": "checkoutservice-847ffb7589-bh24b",
+          "phase": "Running",
+          "ready": false,
+          "containers": [
+            {
+              "name": "server",
+              "ready": false,
+              "restart_count": 59,
+              "waiting_reason": "CrashLoopBackOff"
+            }
+          ]
+        }
+      ],
+      "currencyservice": [
+        {
+          "pod_name": "currencyservice-7964fc85c4-tstdz",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 1
+            }
+          ]
+        }
+      ],
+      "emailservice": [
+        {
+          "pod_name": "emailservice-7699fd699b-c99h9",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 2
+            }
+          ]
+        }
+      ],
+      "frontend": [
+        {
+          "pod_name": "frontend-7956f666f9-sqv8k",
+          "phase": "Running",
+          "ready": false,
+          "containers": [
+            {
+              "name": "server",
+              "ready": false,
+              "restart_count": 64,
+              "waiting_reason": "CrashLoopBackOff"
+            }
+          ]
+        }
+      ],
+      "loadgenerator": [
+        {
+          "pod_name": "loadgenerator-86977b998-2zskl",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "main",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "opentelemetry-collector": [
+        {
+          "pod_name": "opentelemetry-collector-668fd685c-x654n",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "collector",
+              "ready": true,
+              "restart_count": 1
+            }
+          ]
+        }
+      ],
+      "paymentservice": [
+        {
+          "pod_name": "paymentservice-59c49df799-kptxl",
+          "phase": "Running",
+          "ready": false,
+          "containers": [
+            {
+              "name": "server",
+              "ready": false,
+              "restart_count": 53,
+              "waiting_reason": "CrashLoopBackOff"
+            }
+          ]
+        }
+      ],
+      "productcatalogservice": [
+        {
+          "pod_name": "productcatalogservice-6c46b9d887-fhlch",
+          "phase": "Running",
+          "ready": false,
+          "containers": [
+            {
+              "name": "server",
+              "ready": false,
+              "restart_count": 55,
+              "waiting_reason": "CrashLoopBackOff"
+            }
+          ]
+        }
+      ],
+      "recommendationservice": [
+        {
+          "pod_name": "recommendationservice-77c6ffdc69-nx6ks",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 4
+            }
+          ]
+        }
+      ],
+      "redis-cart": [
+        {
+          "pod_name": "redis-cart-558f8d8d44-sl6z5",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "redis",
+              "ready": true,
+              "restart_count": 1
+            }
+          ]
+        }
+      ],
+      "shippingservice": [
+        {
+          "pod_name": "shippingservice-79fdd87ff5-56xkl",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 1
+            }
+          ]
+        }
+      ]
+    },
+    "direct_dependencies": [
+      "cartservice",
+      "shippingservice",
+      "currencyservice",
+      "emailservice",
+      "paymentservice",
+      "productcatalogservice"
+    ],
+    "upstream_dependents": [
+      "frontend"
+    ],
+    "impacted_services": {
+      "cartservice": {
+        "health": {
+          "desired_replicas": 1,
+          "ready_replicas": 0,
+          "available_replicas": 0,
+          "degraded": true,
+          "completely_down": true
+        },
+        "relationship": "dependency"
+      },
+      "paymentservice": {
+        "health": {
+          "desired_replicas": 1,
+          "ready_replicas": 0,
+          "available_replicas": 0,
+          "degraded": true,
+          "completely_down": true
+        },
+        "relationship": "dependency"
+      },
+      "productcatalogservice": {
+        "health": {
+          "desired_replicas": 1,
+          "ready_replicas": 0,
+          "available_replicas": 0,
+          "degraded": true,
+          "completely_down": true
+        },
+        "relationship": "dependency"
+      },
+      "frontend": {
+        "health": {
+          "desired_replicas": 1,
+          "ready_replicas": 0,
+          "available_replicas": 0,
+          "degraded": true,
+          "completely_down": true
+        },
+        "relationship": "upstream_dependent"
+      },
+      "checkoutservice": {
+        "health": {
+          "desired_replicas": 1,
+          "ready_replicas": 0,
+          "available_replicas": 0,
+          "degraded": true,
+          "completely_down": true
+        },
+        "relationship": "faulted"
+      }
+    },
+    "cascade_depth": 5
+  }
+}

@@ -1,0 +1,512 @@
+{
+  "run_id": "network_packet_loss_low__paymentservice__0__da9eba",
+  "schema_version": "1.0",
+  "collected_at": "2026-03-13T15:17:19.300687+00:00",
+  "label": {
+    "fault_type": "network_packet_loss_low",
+    "fault_category": "network",
+    "target_service": "paymentservice",
+    "target_namespace": "staging",
+    "injection_time": "2026-03-13T15:16:40.824084+00:00",
+    "duration_seconds": 120,
+    "chaos_experiment_name": "sk-network-packet-loss-low-f7a2a1",
+    "chaos_kind": "NetworkChaos",
+    "severity": "low",
+    "expected_signals": [
+      "network_error"
+    ],
+    "confidence": 1.0
+  },
+  "metrics_window": {
+    "service": "paymentservice",
+    "namespace": "staging",
+    "window_start": "2026-03-13T15:16:40.824084+00:00",
+    "window_end": "2026-03-13T15:31:40.824084+00:00",
+    "window_minutes": 15,
+    "pod_metrics": {},
+    "instant_state": {
+      "pod_phase": [],
+      "oom_events": [],
+      "resource_quota_used": [],
+      "resource_quota_hard": [],
+      "hpa_current_replicas": [],
+      "hpa_max_replicas": [],
+      "node_memory_pressure": [],
+      "node_cpu_pressure": [],
+      "node_disk_pressure": []
+    },
+    "pre_fault_baseline": {
+      "metrics": {
+        "service": "paymentservice",
+        "namespace": "staging",
+        "window_start": "2026-03-13T15:11:40.824135+00:00",
+        "window_end": "2026-03-13T15:16:40.824135+00:00",
+        "window_minutes": 5,
+        "pod_metrics": {},
+        "instant_state": {
+          "pod_phase": [],
+          "oom_events": [],
+          "resource_quota_used": [],
+          "resource_quota_hard": [],
+          "hpa_current_replicas": [],
+          "hpa_max_replicas": [],
+          "node_memory_pressure": [],
+          "node_cpu_pressure": [],
+          "node_disk_pressure": []
+        }
+      },
+      "events": {
+        "service": "paymentservice",
+        "namespace": "staging",
+        "window_seconds": 300,
+        "events": [],
+        "reason_counts": {},
+        "fault_hints": [],
+        "warning_event_count": 0,
+        "total_event_count": 0,
+        "dominant_reason": null
+      },
+      "captured_at": "2026-03-13T15:16:45.294293+00:00"
+    }
+  },
+  "logs": {
+    "service": "paymentservice",
+    "namespace": "staging",
+    "since_seconds": 180,
+    "pod_logs": {
+      "paymentservice-59c49df799-kptxl": {
+        "total_lines": 38,
+        "classified_lines": [
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773414855784,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-kptxl\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"CAD\\\",\\\"units\\\":\\\"851\\\",\\\"nanos\\\":972026532},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"47",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773414855784,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-kptxl\",\"name\":\"paymentservice-charge\",\"message\":\"Transaction processed: visa ending 1502     Amount: CAD851.972026532\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773414891842,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-kptxl\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"USD\\\",\\\"units\\\":\\\"133\\\",\\\"nanos\\\":940000000},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"40",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773414932504,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-kptxl\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"JPY\\\",\\\"units\\\":\\\"24585\\\",\\\"nanos\\\":666519652},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773414932504,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-kptxl\",\"name\":\"paymentservice-charge\",\"message\":\"Transaction processed: visa ending 3343     Amount: JPY24585.666519652\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773414951756,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-kptxl\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"USD\\\",\\\"units\\\":\\\"14\\\",\\\"nanos\\\":480000000},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"472",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773414951872,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-kptxl\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"TRY\\\",\\\"units\\\":\\\"9069\\\",\\\"nanos\\\":702806758},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"4",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773414991855,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-kptxl\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"GBP\\\",\\\"units\\\":\\\"610\\\",\\\"nanos\\\":63804500},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"476",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773414991855,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-kptxl\",\"name\":\"paymentservice-charge\",\"message\":\"Transaction processed: visa ending 9428     Amount: GBP610.63804500\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773415009315,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-kptxl\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"TRY\\\",\\\"units\\\":\\\"3949\\\",\\\"nanos\\\":9356054},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"412",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773415009315,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-kptxl\",\"name\":\"paymentservice-charge\",\"message\":\"Transaction processed: visa ending 7919     Amount: TRY3949.9356054\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773415033552,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-kptxl\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"USD\\\",\\\"units\\\":\\\"175\\\",\\\"nanos\\\":400000000},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"44",
+            "signals": [
+              "resource_exhausted",
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773415033552,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-kptxl\",\"name\":\"paymentservice-charge\",\"message\":\"Transaction processed: visa ending 3255     Amount: USD175.400000000\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          }
+        ],
+        "signal_counts": {
+          "resource_exhausted": 3,
+          "http_5xx": 11
+        },
+        "error_line_count": 0,
+        "warning_line_count": 0
+      }
+    },
+    "aggregate_signals": {
+      "resource_exhausted": 3,
+      "http_5xx": 11
+    },
+    "dominant_signal": "http_5xx"
+  },
+  "events": {
+    "service": "paymentservice",
+    "namespace": "staging",
+    "window_seconds": 180,
+    "events": [
+      {
+        "reason": "Failed",
+        "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-kptxl: unable to set tcs for pod paymentservice-59c49df799-kptxl",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 34,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-kptxl",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 34,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-kptxl",
+        "fault_hint": null
+      }
+    ],
+    "reason_counts": {
+      "Failed": 1,
+      "Updated": 1
+    },
+    "fault_hints": [
+      "pod_failure"
+    ],
+    "warning_event_count": 1,
+    "total_event_count": 2,
+    "dominant_reason": "Failed"
+  },
+  "dependency_impact": {
+    "faulted_service": "paymentservice",
+    "namespace": "staging",
+    "timestamp": "2026-03-13T15:17:15.449866+00:00",
+    "all_service_health": {
+      "adservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "cartservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "checkoutservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "currencyservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "emailservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "frontend": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "loadgenerator": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "opentelemetry-collector": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "paymentservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "productcatalogservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "recommendationservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "redis-cart": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "shippingservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      }
+    },
+    "pod_states": {
+      "adservice": [
+        {
+          "pod_name": "adservice-7df7dbd57d-rntwb",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 1
+            }
+          ]
+        }
+      ],
+      "cartservice": [
+        {
+          "pod_name": "cartservice-8664465f9b-m2skz",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 19
+            }
+          ]
+        }
+      ],
+      "checkoutservice": [
+        {
+          "pod_name": "checkoutservice-847ffb7589-bh24b",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 19
+            }
+          ]
+        }
+      ],
+      "currencyservice": [
+        {
+          "pod_name": "currencyservice-7964fc85c4-tstdz",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 1
+            }
+          ]
+        }
+      ],
+      "emailservice": [
+        {
+          "pod_name": "emailservice-7699fd699b-c99h9",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 2
+            }
+          ]
+        }
+      ],
+      "frontend": [
+        {
+          "pod_name": "frontend-7956f666f9-sqv8k",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 21
+            }
+          ]
+        }
+      ],
+      "loadgenerator": [
+        {
+          "pod_name": "loadgenerator-86977b998-2zskl",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "main",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "opentelemetry-collector": [
+        {
+          "pod_name": "opentelemetry-collector-668fd685c-x654n",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "collector",
+              "ready": true,
+              "restart_count": 1
+            }
+          ]
+        }
+      ],
+      "paymentservice": [
+        {
+          "pod_name": "paymentservice-59c49df799-kptxl",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 21
+            }
+          ]
+        }
+      ],
+      "productcatalogservice": [
+        {
+          "pod_name": "productcatalogservice-6c46b9d887-fhlch",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 19
+            }
+          ]
+        }
+      ],
+      "recommendationservice": [
+        {
+          "pod_name": "recommendationservice-77c6ffdc69-nx6ks",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 2
+            }
+          ]
+        }
+      ],
+      "redis-cart": [
+        {
+          "pod_name": "redis-cart-558f8d8d44-sl6z5",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "redis",
+              "ready": true,
+              "restart_count": 1
+            }
+          ]
+        }
+      ],
+      "shippingservice": [
+        {
+          "pod_name": "shippingservice-79fdd87ff5-56xkl",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 1
+            }
+          ]
+        }
+      ]
+    },
+    "direct_dependencies": [],
+    "upstream_dependents": [
+      "checkoutservice"
+    ],
+    "impacted_services": {},
+    "cascade_depth": 0
+  }
+}

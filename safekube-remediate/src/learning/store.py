@@ -18,8 +18,7 @@ class LearningRecord(Base):
     incident_id: Mapped[str] = mapped_column(String(36), nullable=False, index=True)
     incident_type: Mapped[str] = mapped_column(String(50), nullable=False, index=True)
     root_cause: Mapped[str] = mapped_column(String(50), nullable=False, index=True)
-    runbook_id: Mapped[str] = mapped_column(String(10), nullable=False, index=True)
-    runbook_name: Mapped[str] = mapped_column(String(100), nullable=False)
+    action_type: Mapped[str] = mapped_column(String(50), nullable=False, index=True)
     affected_service: Mapped[str] = mapped_column(String(255), nullable=False)
     namespace: Mapped[str] = mapped_column(String(255), nullable=False)
 
@@ -50,8 +49,7 @@ class LearningStore:
         incident_id: str,
         incident_type: str,
         root_cause: str,
-        runbook_id: str,
-        runbook_name: str,
+        action_type: str,
         affected_service: str,
         namespace: str,
         classifier_confidence: float,
@@ -71,8 +69,7 @@ class LearningStore:
             incident_id=incident_id,
             incident_type=incident_type,
             root_cause=root_cause,
-            runbook_id=runbook_id,
-            runbook_name=runbook_name,
+            action_type=action_type,
             affected_service=affected_service,
             namespace=namespace,
             classifier_confidence=classifier_confidence,
@@ -93,16 +90,16 @@ class LearningStore:
             await session.commit()
 
         logger.info(
-            f"Recorded: {incident_type} + {runbook_id} -> {outcome} "
+            f"Recorded: {incident_type} + {action_type} -> {outcome} "
             f"(MTTR: {resolution_time_seconds:.0f}s)" if resolution_time_seconds else
-            f"Recorded: {incident_type} + {runbook_id} -> {outcome}",
+            f"Recorded: {incident_type} + {action_type} -> {outcome}",
             extra={"incident_id": incident_id},
         )
 
         return record.id
 
-    async def get_success_rate(self, incident_type: str = None, runbook_id: str = None) -> dict:
-        """Get success rate, optionally filtered by type/runbook."""
+    async def get_success_rate(self, incident_type: str = None, action_type: str = None) -> dict:
+        """Get success rate, optionally filtered by incident type or action type."""
         async with async_session() as session:
             query = select(
                 LearningRecord.outcome,
@@ -111,8 +108,8 @@ class LearningStore:
 
             if incident_type:
                 query = query.where(LearningRecord.incident_type == incident_type)
-            if runbook_id:
-                query = query.where(LearningRecord.runbook_id == runbook_id)
+            if action_type:
+                query = query.where(LearningRecord.action_type == action_type)
 
             result = await session.execute(query)
             counts = {row.outcome: row.count for row in result}
@@ -130,9 +127,9 @@ class LearningStore:
             "failed": counts.get("failed", 0),
         }
 
-    async def get_historical_success(self, incident_type: str, runbook_id: str) -> float:
-        """Get success rate for a specific type+runbook combo. Used by Risk Scorer."""
-        stats = await self.get_success_rate(incident_type=incident_type, runbook_id=runbook_id)
+    async def get_historical_success(self, incident_type: str, action_type: str) -> float:
+        """Get success rate for a specific fault_type+action_type combo. Used by Risk Scorer."""
+        stats = await self.get_success_rate(incident_type=incident_type, action_type=action_type)
         return stats["success_rate"]
 
     async def get_mttr_stats(self, incident_type: str = None) -> dict:

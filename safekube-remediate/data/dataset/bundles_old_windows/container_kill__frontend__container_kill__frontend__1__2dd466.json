@@ -1,0 +1,806 @@
+{
+  "run_id": "container_kill__frontend__1__2dd466",
+  "schema_version": "1.0",
+  "collected_at": "2026-03-13T13:47:24.121949+00:00",
+  "label": {
+    "fault_type": "container_kill",
+    "fault_category": "pod",
+    "target_service": "frontend",
+    "target_namespace": "staging",
+    "injection_time": "2026-03-13T13:47:06.669728+00:00",
+    "duration_seconds": 30,
+    "chaos_experiment_name": "sk-container-kill-32a6b5",
+    "chaos_kind": "PodChaos",
+    "severity": "medium",
+    "expected_signals": [
+      "crash_exit",
+      "connection_refused"
+    ],
+    "confidence": 1.0
+  },
+  "metrics_window": {
+    "service": "frontend",
+    "namespace": "staging",
+    "window_start": "2026-03-13T13:47:06.669728+00:00",
+    "window_end": "2026-03-13T14:02:06.669728+00:00",
+    "window_minutes": 15,
+    "pod_metrics": {},
+    "instant_state": {
+      "pod_phase": [],
+      "oom_events": [],
+      "resource_quota_used": [],
+      "resource_quota_hard": [],
+      "hpa_current_replicas": [],
+      "hpa_max_replicas": [],
+      "node_memory_pressure": [],
+      "node_cpu_pressure": [],
+      "node_disk_pressure": []
+    },
+    "pre_fault_baseline": {
+      "metrics": {
+        "service": "frontend",
+        "namespace": "staging",
+        "window_start": "2026-03-13T13:42:06.669773+00:00",
+        "window_end": "2026-03-13T13:47:06.669773+00:00",
+        "window_minutes": 5,
+        "pod_metrics": {},
+        "instant_state": {
+          "pod_phase": [],
+          "oom_events": [],
+          "resource_quota_used": [],
+          "resource_quota_hard": [],
+          "hpa_current_replicas": [],
+          "hpa_max_replicas": [],
+          "node_memory_pressure": [],
+          "node_cpu_pressure": [],
+          "node_disk_pressure": []
+        }
+      },
+      "events": {
+        "service": "frontend",
+        "namespace": "staging",
+        "window_seconds": 300,
+        "events": [
+          {
+            "reason": "Pulled",
+            "message": "Container image \"us-central1-docker.pkg.dev/google-samples/microservices-demo/frontend:v0.10.5\" already present on machine",
+            "type": "Normal",
+            "count": 2,
+            "age_seconds": 76,
+            "involved_kind": "Pod",
+            "involved_name": "frontend-7956f666f9-sqv8k",
+            "fault_hint": null
+          },
+          {
+            "reason": "Created",
+            "message": "Created container server",
+            "type": "Normal",
+            "count": 2,
+            "age_seconds": 76,
+            "involved_kind": "Pod",
+            "involved_name": "frontend-7956f666f9-sqv8k",
+            "fault_hint": null
+          },
+          {
+            "reason": "Started",
+            "message": "Started container server",
+            "type": "Normal",
+            "count": 2,
+            "age_seconds": 76,
+            "involved_kind": "Pod",
+            "involved_name": "frontend-7956f666f9-sqv8k",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set tc: failed to apply for pod staging/frontend-7956f666f9-sqv8k: unable to set tcs for pod frontend-7956f666f9-sqv8k",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 229,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "frontend-7956f666f9-sqv8k",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 229,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "frontend-7956f666f9-sqv8k",
+            "fault_hint": null
+          }
+        ],
+        "reason_counts": {
+          "Pulled": 2,
+          "Created": 2,
+          "Started": 2,
+          "Failed": 1,
+          "Updated": 1
+        },
+        "fault_hints": [
+          "pod_failure"
+        ],
+        "warning_event_count": 1,
+        "total_event_count": 5,
+        "dominant_reason": "Pulled"
+      },
+      "captured_at": "2026-03-13T13:47:07.756653+00:00"
+    }
+  },
+  "logs": {
+    "service": "frontend",
+    "namespace": "staging",
+    "since_seconds": 90,
+    "pod_logs": {
+      "frontend-7956f666f9-sqv8k": {
+        "total_lines": 429,
+        "classified_lines": [
+          {
+            "line": "{\"message\":\"Failed to fetch the name of the cluster in which the pod is runningGet \\\"http://169.254.169.254/computeMetadata/v1/instance/attributes/cluster-name\\\": dial tcp 169.254.169.254:80: connect: connection refused\",\"severity\":\"error\",\"timestamp\":\"2026-03-13T13:45:53.848725065Z\"}",
+            "signals": [
+              "connection_refused"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"message\":\"Failed to fetch the Zone of the node where the pod is scheduledGet \\\"http://169.254.169.254/computeMetadata/v1/instance/zone\\\": dial tcp 169.254.169.254:80: connect: connection refused\",\"severity\":\"error\",\"timestamp\":\"2026-03-13T13:45:55.96650462Z\"}",
+            "signals": [
+              "connection_refused",
+              "http_5xx"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"288df143-1db7-4cb4-8dad-ad0d958545ae\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"request started\",\"session\":\"ffb299ca-7a88-4111-99fe-99f938a6d0d4\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:46:10.60555027Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"failed to get ads: rpc error: code = DeadlineExceeded desc = context deadline exceeded\",\"http.req.id\":\"8d3b0203-6ccb-483b-8a5c-5679baf5fe05\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/66VCHSJNUP\",\"message\":\"failed to retrieve ads\",\"session\":\"8906ea9b-8a83-4627-866c-a489a0a60527\",\"se",
+            "signals": [
+              "timeout",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"error\":\"failed to get ads: rpc error: code = DeadlineExceeded desc = context deadline exceeded\",\"http.req.id\":\"cecd102c-ee15-42cc-9777-6595c16cd5fa\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/L9ECAV7KIM\",\"message\":\"failed to retrieve ads\",\"session\":\"f31cefec-b643-49f3-9497-505d3194c430\",\"se",
+            "signals": [
+              "timeout",
+              "permission_denied",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"error\":\"failed to get ads: rpc error: code = DeadlineExceeded desc = context deadline exceeded\",\"http.req.id\":\"b736d047-38c8-4dc2-831b-f3887a90dbc8\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/1YMWWN1N4O\",\"message\":\"failed to retrieve ads\",\"session\":\"6afa69da-3c99-40d7-9366-90b025976f0e\",\"se",
+            "signals": [
+              "timeout",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"error\":\"failed to get ads: rpc error: code = DeadlineExceeded desc = context deadline exceeded\",\"http.req.id\":\"34fa7f30-02d7-4453-9a20-c6de5761942b\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/2ZYFJ3GM2N\",\"message\":\"failed to retrieve ads\",\"session\":\"386303e8-2104-4d9d-96bd-ed52b46f4d3f\",\"se",
+            "signals": [
+              "timeout",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"error\":\"failed to get ads: rpc error: code = DeadlineExceeded desc = context deadline exceeded\",\"http.req.id\":\"1516f734-007d-4508-9d2c-c11248623c58\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/6E92ZMYYFZ\",\"message\":\"failed to retrieve ads\",\"session\":\"a209030a-02a5-41ac-8468-591841751e08\",\"se",
+            "signals": [
+              "timeout",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"error\":\"failed to get ads: rpc error: code = DeadlineExceeded desc = context deadline exceeded\",\"http.req.id\":\"8f8ba4b2-77ed-4688-b5c0-9bd19f4d4d0f\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/66VCHSJNUP\",\"message\":\"failed to retrieve ads\",\"session\":\"011b023e-733e-46b0-96de-d50892a1a85e\",\"se",
+            "signals": [
+              "timeout",
+              "http_5xx",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"error\":\"failed to get ads: rpc error: code = DeadlineExceeded desc = context deadline exceeded\",\"http.req.id\":\"00b2c815-ee47-4830-a93c-da30adeebbb9\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/2ZYFJ3GM2N\",\"message\":\"failed to retrieve ads\",\"session\":\"386303e8-2104-4d9d-96bd-ed52b46f4d3f\",\"se",
+            "signals": [
+              "timeout",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"error\":\"failed to get ads: rpc error: code = DeadlineExceeded desc = context deadline exceeded\",\"http.req.id\":\"5616d185-e7bc-45ac-8e35-111982b14b5b\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"message\":\"failed to retrieve ads\",\"session\":\"b2865bec-c977-4c21-9972-c7a33ab829df\",\"severity\":\"warning\",",
+            "signals": [
+              "timeout",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"error\":\"failed to get ads: rpc error: code = DeadlineExceeded desc = context deadline exceeded\",\"http.req.id\":\"155e031a-b3b4-4c71-9ea8-327b97894eba\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"message\":\"failed to retrieve ads\",\"session\":\"62ac458a-d5b7-42c3-855b-f165e0e0994d\",\"severity\":\"warning\",",
+            "signals": [
+              "timeout",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"2867efba-15a5-44d2-adf4-0fb293284d9a\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"request started\",\"session\":\"40df5b6c-2618-4775-8b2d-4ba37269ecae\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:46:28.647550058Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"failed to get ads: rpc error: code = DeadlineExceeded desc = context deadline exceeded\",\"http.req.id\":\"6612b991-063a-4a39-8bfd-5070e6e9a555\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/2ZYFJ3GM2N\",\"message\":\"failed to retrieve ads\",\"session\":\"62ac458a-d5b7-42c3-855b-f165e0e0994d\",\"se",
+            "signals": [
+              "timeout",
+              "permission_denied",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"ff6da3fb-7fea-4ac8-a6b7-47f8621be27f\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/0PUK6V6EV0\",\"message\":\"request started\",\"session\":\"011b023e-733e-46b0-96de-d50892a1a85e\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:46:31.503847096Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"currency\":\"TRY\",\"http.req.id\":\"ff6da3fb-7fea-4ac8-a6b7-47f8621be27f\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/0PUK6V6EV0\",\"id\":\"0PUK6V6EV0\",\"message\":\"serving product page\",\"session\":\"011b023e-733e-46b0-96de-d50892a1a85e\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:46:31.503916881Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"failed to get ads: rpc error: code = DeadlineExceeded desc = context deadline exceeded\",\"http.req.id\":\"ff6da3fb-7fea-4ac8-a6b7-47f8621be27f\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/0PUK6V6EV0\",\"message\":\"failed to retrieve ads\",\"session\":\"011b023e-733e-46b0-96de-d50892a1a85e\",\"se",
+            "signals": [
+              "timeout",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"currency\":\"USD\",\"http.req.id\":\"6a8c1e04-c9a0-47d0-9613-84f7ff7ff67f\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/9SIQT8TOJO\",\"id\":\"9SIQT8TOJO\",\"message\":\"serving product page\",\"session\":\"f31cefec-b643-49f3-9497-505d3194c430\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:46:33.17633429Z\"}",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"379f6723-019e-4a6b-8da5-e4c37c48472c\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"request started\",\"session\":\"ffb299ca-7a88-4111-99fe-99f938a6d0d4\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:46:34.245074037Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"8b1c4fcb-a4c0-47f0-b3b0-e43c6b600705\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/0PUK6V6EV0\",\"message\":\"request started\",\"session\":\"ffb299ca-7a88-4111-99fe-99f938a6d0d4\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:46:35.265036834Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"8b1c4fcb-a4c0-47f0-b3b0-e43c6b600705\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/0PUK6V6EV0\",\"http.resp.bytes\":8043,\"http.resp.status\":200,\"http.resp.took_ms\":9,\"message\":\"request complete\",\"session\":\"ffb299ca-7a88-4111-99fe-99f938a6d0d4\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"cbc783a4-5267-4245-ab29-21bf394b87bd\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart\",\"http.resp.bytes\":0,\"http.resp.status\":302,\"http.resp.took_ms\":2,\"message\":\"request complete\",\"session\":\"6afa69da-3c99-40d7-9366-90b025976f0e\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:46:35.65",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"94ff2a6a-9a18-4161-91b9-3d50471cb6eb\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"request started\",\"session\":\"6afa69da-3c99-40d7-9366-90b025976f0e\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:46:35.650743787Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"94ff2a6a-9a18-4161-91b9-3d50471cb6eb\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"view user cart\",\"session\":\"6afa69da-3c99-40d7-9366-90b025976f0e\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:46:35.650780768Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"94ff2a6a-9a18-4161-91b9-3d50471cb6eb\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"http.resp.bytes\":17879,\"http.resp.status\":200,\"http.resp.took_ms\":11,\"message\":\"request complete\",\"session\":\"6afa69da-3c99-40d7-9366-90b025976f0e\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:46:3",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"f1dae37a-9fdd-4a50-b81f-5d37fc217e53\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart\",\"http.resp.bytes\":0,\"http.resp.status\":302,\"http.resp.took_ms\":1,\"message\":\"request complete\",\"session\":\"ffb299ca-7a88-4111-99fe-99f938a6d0d4\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:46:37.94",
+            "signals": [
+              "permission_denied",
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"070dd429-6b6e-4408-9c01-e3fd8f5d67c9\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"message\":\"request started\",\"session\":\"011b023e-733e-46b0-96de-d50892a1a85e\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:46:38.78927014Z\"}",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"currency\":\"TRY\",\"http.req.id\":\"070dd429-6b6e-4408-9c01-e3fd8f5d67c9\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"message\":\"home\",\"session\":\"011b023e-733e-46b0-96de-d50892a1a85e\",\"severity\":\"info\",\"timestamp\":\"2026-03-13T13:46:38.789323383Z\"}",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"634c481d-2ec1-4b99-9cff-cf69ef1ac29b\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"http.resp.bytes\":10589,\"http.resp.status\":200,\"http.resp.took_ms\":4017,\"message\":\"request complete\",\"session\":\"62ac458a-d5b7-42c3-855b-f165e0e0994d\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:46:40.",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"8ebe53ac-af5b-4b60-b275-84c7f0b29f19\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"view user cart\",\"session\":\"40df5b6c-2618-4775-8b2d-4ba37269ecae\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:46:41.721255503Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"070dd429-6b6e-4408-9c01-e3fd8f5d67c9\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"message\":\"ENV_PLATFORM is: local\",\"session\":\"011b023e-733e-46b0-96de-d50892a1a85e\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:46:42.801357518Z\"}",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"070dd429-6b6e-4408-9c01-e3fd8f5d67c9\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"http.resp.bytes\":10616,\"http.resp.status\":200,\"http.resp.took_ms\":4015,\"message\":\"request complete\",\"session\":\"011b023e-733e-46b0-96de-d50892a1a85e\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:46:42.",
+            "signals": [
+              "permission_denied",
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"22ce4253-1cb9-43d1-aa69-13c26434d613\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"http.resp.bytes\":10590,\"http.resp.status\":200,\"http.resp.took_ms\":4013,\"message\":\"request complete\",\"session\":\"40df5b6c-2618-4775-8b2d-4ba37269ecae\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:46:52.",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"f1d765a8-4e48-446e-84d7-14e1c2b58d7f\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"http.resp.bytes\":10591,\"http.resp.status\":200,\"http.resp.took_ms\":4013,\"message\":\"request complete\",\"session\":\"6afa69da-3c99-40d7-9366-90b025976f0e\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:46:55.",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"e330c318-5e85-4c20-b6ac-27e3ff9cf429\",\"http.req.method\":\"POST\",\"http.req.path\":\"/setCurrency\",\"message\":\"request started\",\"session\":\"62ac458a-d5b7-42c3-855b-f165e0e0994d\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:46:57.816930566Z\"}",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"curr.new\":\"JPY\",\"curr.old\":\"USD\",\"http.req.id\":\"e330c318-5e85-4c20-b6ac-27e3ff9cf429\",\"http.req.method\":\"POST\",\"http.req.path\":\"/setCurrency\",\"message\":\"setting currency\",\"session\":\"62ac458a-d5b7-42c3-855b-f165e0e0994d\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:46:57.817043755Z\"}",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"e330c318-5e85-4c20-b6ac-27e3ff9cf429\",\"http.req.method\":\"POST\",\"http.req.path\":\"/setCurrency\",\"http.resp.bytes\":0,\"http.resp.status\":302,\"http.resp.took_ms\":0,\"message\":\"request complete\",\"session\":\"62ac458a-d5b7-42c3-855b-f165e0e0994d\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:4",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"53f4da72-e687-4cdf-9900-10432829e387\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/6E92ZMYYFZ\",\"http.resp.bytes\":8011,\"http.resp.status\":200,\"http.resp.took_ms\":10,\"message\":\"request complete\",\"session\":\"b2865bec-c977-4c21-9972-c7a33ab829df\",\"severity\":\"debug\",\"timestamp\":\"2026-",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"currency\":\"CAD\",\"http.req.id\":\"61788253-8cf5-4c08-8f26-7bfb06dedd4c\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/66VCHSJNUP\",\"id\":\"66VCHSJNUP\",\"message\":\"serving product page\",\"session\":\"40df5b6c-2618-4775-8b2d-4ba37269ecae\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:47:05.750027743Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"bee8b700-616d-4a3f-a5cb-8f26909d367d\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"http.resp.bytes\":10499,\"http.resp.status\":200,\"http.resp.took_ms\":4014,\"message\":\"request complete\",\"session\":\"ffb299ca-7a88-4111-99fe-99f938a6d0d4\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:47:06.",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"ea0a44aa-49cd-434d-9c8a-b59d189c4ec2\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"request started\",\"session\":\"b2865bec-c977-4c21-9972-c7a33ab829df\",\"severity\":\"debug\",\"timestamp\":\"2026-03-13T13:47:06.821470429Z\"}",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"63e0abdf-cd65-4ed1-a54f-68f14fc3e5a8\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart/checkout\",\"message\":\"order placed\",\"order\":\"1ffdee59-1ee3-11f1-a227-9af7b80829bf\",\"session\":\"b2865bec-c977-4c21-9972-c7a33ab829df\",\"severity\":\"info\",\"timestamp\":\"2026-03-13T13:47:06.845503459Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          }
+        ],
+        "signal_counts": {
+          "connection_refused": 2,
+          "timeout": 11,
+          "permission_denied": 9,
+          "resource_exhausted": 10,
+          "http_5xx": 16,
+          "grpc_error": 11
+        },
+        "error_line_count": 13,
+        "warning_line_count": 0
+      }
+    },
+    "aggregate_signals": {
+      "connection_refused": 2,
+      "timeout": 11,
+      "permission_denied": 9,
+      "resource_exhausted": 10,
+      "http_5xx": 16,
+      "grpc_error": 11
+    },
+    "dominant_signal": "http_5xx"
+  },
+  "events": {
+    "service": "frontend",
+    "namespace": "staging",
+    "window_seconds": 90,
+    "events": [
+      {
+        "reason": "BackOff",
+        "message": "Back-off restarting failed container server in pod frontend-7956f666f9-sqv8k_staging(5953d5bd-9e1e-4718-95d0-e0ea525961b6)",
+        "type": "Warning",
+        "count": 3,
+        "age_seconds": 8,
+        "involved_kind": "Pod",
+        "involved_name": "frontend-7956f666f9-sqv8k",
+        "fault_hint": "crashloop_backoff"
+      }
+    ],
+    "reason_counts": {
+      "BackOff": 3
+    },
+    "fault_hints": [
+      "crashloop_backoff"
+    ],
+    "warning_event_count": 3,
+    "total_event_count": 1,
+    "dominant_reason": "BackOff"
+  },
+  "dependency_impact": {
+    "faulted_service": "frontend",
+    "namespace": "staging",
+    "timestamp": "2026-03-13T13:47:23.134761+00:00",
+    "all_service_health": {
+      "adservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "cartservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "checkoutservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "currencyservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "emailservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "frontend": {
+        "desired_replicas": 1,
+        "ready_replicas": 0,
+        "available_replicas": 0,
+        "degraded": true,
+        "completely_down": true
+      },
+      "loadgenerator": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "opentelemetry-collector": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "paymentservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "productcatalogservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "recommendationservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "redis-cart": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "shippingservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      }
+    },
+    "pod_states": {
+      "adservice": [
+        {
+          "pod_name": "adservice-7df7dbd57d-rntwb",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 1
+            }
+          ]
+        }
+      ],
+      "cartservice": [
+        {
+          "pod_name": "cartservice-8664465f9b-m2skz",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 19
+            }
+          ]
+        }
+      ],
+      "checkoutservice": [
+        {
+          "pod_name": "checkoutservice-847ffb7589-bh24b",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 16
+            }
+          ]
+        }
+      ],
+      "currencyservice": [
+        {
+          "pod_name": "currencyservice-7964fc85c4-tstdz",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 1
+            }
+          ]
+        }
+      ],
+      "emailservice": [
+        {
+          "pod_name": "emailservice-7699fd699b-c99h9",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 2
+            }
+          ]
+        }
+      ],
+      "frontend": [
+        {
+          "pod_name": "frontend-7956f666f9-sqv8k",
+          "phase": "Running",
+          "ready": false,
+          "containers": [
+            {
+              "name": "server",
+              "ready": false,
+              "restart_count": 19,
+              "waiting_reason": "CrashLoopBackOff"
+            }
+          ]
+        }
+      ],
+      "loadgenerator": [
+        {
+          "pod_name": "loadgenerator-86977b998-2zskl",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "main",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "opentelemetry-collector": [
+        {
+          "pod_name": "opentelemetry-collector-668fd685c-x654n",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "collector",
+              "ready": true,
+              "restart_count": 1
+            }
+          ]
+        }
+      ],
+      "paymentservice": [
+        {
+          "pod_name": "paymentservice-59c49df799-kptxl",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 18
+            }
+          ]
+        }
+      ],
+      "productcatalogservice": [
+        {
+          "pod_name": "productcatalogservice-6c46b9d887-fhlch",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 16
+            }
+          ]
+        }
+      ],
+      "recommendationservice": [
+        {
+          "pod_name": "recommendationservice-77c6ffdc69-nx6ks",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 2
+            }
+          ]
+        }
+      ],
+      "redis-cart": [
+        {
+          "pod_name": "redis-cart-558f8d8d44-sl6z5",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "redis",
+              "ready": true,
+              "restart_count": 1
+            }
+          ]
+        }
+      ],
+      "shippingservice": [
+        {
+          "pod_name": "shippingservice-79fdd87ff5-56xkl",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 1
+            }
+          ]
+        }
+      ]
+    },
+    "direct_dependencies": [
+      "productcatalogservice",
+      "currencyservice",
+      "cartservice",
+      "recommendationservice",
+      "shippingservice",
+      "checkoutservice",
+      "adservice"
+    ],
+    "upstream_dependents": [],
+    "impacted_services": {
+      "frontend": {
+        "health": {
+          "desired_replicas": 1,
+          "ready_replicas": 0,
+          "available_replicas": 0,
+          "degraded": true,
+          "completely_down": true
+        },
+        "relationship": "faulted"
+      }
+    },
+    "cascade_depth": 1
+  }
+}

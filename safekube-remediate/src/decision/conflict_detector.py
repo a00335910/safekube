@@ -37,7 +37,7 @@ class ConflictDetector:
         self._action_ttl_seconds = 600  # Actions expire after 10 min
 
     def register_action(self, service: str, namespace: str, action_type: str,
-                        incident_id: str, runbook_id: str):
+                        incident_id: str):
         """Register a new action as active."""
         key = (service, namespace)
         if key not in self._active_actions:
@@ -46,7 +46,6 @@ class ConflictDetector:
         self._active_actions[key].append({
             "action_type": action_type,
             "incident_id": incident_id,
-            "runbook_id": runbook_id,
             "started_at": datetime.now(timezone.utc),
         })
 

@@ -1,0 +1,496 @@
+{
+  "frontend": [
+    {
+      "fault_type": "probe_failure",
+      "action_taken": "fix_readiness_probe updated path to /healthz port=8080 initialDelay=10s period=10s",
+      "outcome": "success",
+      "at": "2026-03-21T16:29:40Z"
+    },
+    {
+      "fault_type": "probe_failure",
+      "action_taken": "fix_liveness_probe updated path to '/_healthz'",
+      "outcome": "success",
+      "at": "2026-03-21T16:34:15Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "none",
+      "outcome": "escalate",
+      "at": "2026-03-21T16:52:56Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "none",
+      "outcome": "escalate",
+      "at": "2026-03-21T16:57:31Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "none",
+      "outcome": "escalate",
+      "at": "2026-03-21T17:34:53Z"
+    },
+    {
+      "fault_type": "network_partition",
+      "action_taken": "escalate to platform team to remove stuck Chaos Mesh injection",
+      "outcome": "escalate",
+      "at": "2026-03-21T17:39:35Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "none",
+      "outcome": "escalate",
+      "at": "2026-03-21T17:57:34Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "delete_chaos_object HTTPChaos safekube-http-delay (attempted twice, timed out)",
+      "outcome": "escalate",
+      "at": "2026-03-21T18:02:00Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "none",
+      "outcome": "escalate",
+      "at": "2026-03-21T18:03:46Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "none",
+      "outcome": "escalate",
+      "at": "2026-03-21T18:05:57Z"
+    }
+  ],
+  "currencyservice": [
+    {
+      "fault_type": "cpu_throttling",
+      "action_taken": "increase_cpu(limit:200m request:100m)",
+      "outcome": "success",
+      "at": "2026-03-17T22:03:02Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "collect_diagnostics",
+      "outcome": "escalate",
+      "at": "2026-03-21T16:06:45Z"
+    },
+    {
+      "fault_type": "cpu_throttling",
+      "action_taken": "increase_cpu(limit:200m, request:100m)",
+      "outcome": "success",
+      "at": "2026-03-21T16:35:03Z"
+    },
+    {
+      "fault_type": "crashloop",
+      "action_taken": "rollback_deployment to previous revision",
+      "outcome": "success",
+      "at": "2026-03-21T17:22:51Z"
+    },
+    {
+      "fault_type": "crashloop",
+      "action_taken": "rollback_deployment to previous revision",
+      "outcome": "success",
+      "at": "2026-03-21T17:44:28Z"
+    },
+    {
+      "fault_type": "crashloop",
+      "action_taken": "rollback_deployment to previous revision",
+      "outcome": "success",
+      "at": "2026-03-21T20:27:53Z"
+    },
+    {
+      "fault_type": "image_pull_error",
+      "action_taken": "rollback_deployment to previous revision",
+      "outcome": "success",
+      "at": "2026-05-12T11:50:17Z"
+    }
+  ],
+  "checkoutservice": [
+    {
+      "fault_type": "config_error",
+      "action_taken": "collect_diagnostics",
+      "outcome": "escalate",
+      "at": "2026-03-17T22:05:10Z"
+    },
+    {
+      "fault_type": "config_error",
+      "action_taken": "no_action",
+      "outcome": "escalate",
+      "at": "2026-03-21T16:36:27Z"
+    },
+    {
+      "fault_type": "hpa_issue",
+      "action_taken": "none",
+      "outcome": "escalate",
+      "at": "2026-03-21T16:42:10Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "none",
+      "outcome": "escalate",
+      "at": "2026-03-21T16:47:27Z"
+    },
+    {
+      "fault_type": "missing_secret",
+      "action_taken": "no_action",
+      "outcome": "escalate",
+      "at": "2026-03-21T17:23:56Z"
+    },
+    {
+      "fault_type": "missing_secret",
+      "action_taken": "no_action",
+      "outcome": "escalate",
+      "at": "2026-03-21T17:29:07Z"
+    },
+    {
+      "fault_type": "missing_secret",
+      "action_taken": "no_action",
+      "outcome": "escalate",
+      "at": "2026-03-21T20:26:20Z"
+    },
+    {
+      "fault_type": "missing_secret",
+      "action_taken": "no_action",
+      "outcome": "escalate",
+      "at": "2026-05-12T12:23:31Z"
+    },
+    {
+      "fault_type": "missing_secret",
+      "action_taken": "no_action",
+      "outcome": "escalate",
+      "at": "2026-05-12T14:10:37Z"
+    }
+  ],
+  "productcatalogservice": [
+    {
+      "fault_type": "network_policy_block",
+      "action_taken": "delete_network_policy(safekube-deny-all-productcatalogservice)",
+      "outcome": "success",
+      "at": "2026-03-18T21:48:49Z"
+    },
+    {
+      "fault_type": "network_policy_block",
+      "action_taken": "delete_network_policy(staging, safekube-deny-all-productcatalogservice)",
+      "outcome": "success",
+      "at": "2026-03-18T22:56:35Z"
+    },
+    {
+      "fault_type": "network_partition",
+      "action_taken": "no_action",
+      "outcome": "escalate",
+      "at": "2026-03-19T17:04:11Z"
+    },
+    {
+      "fault_type": "network_policy_block",
+      "action_taken": "delete_network_policy(staging, safekube-deny-all-productcatalogservice)",
+      "outcome": "success",
+      "at": "2026-03-21T16:30:39Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "no_action",
+      "outcome": "no_action",
+      "at": "2026-03-21T16:50:20Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "none",
+      "outcome": "escalate",
+      "at": "2026-03-21T17:26:45Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "none",
+      "outcome": "escalate",
+      "at": "2026-03-21T17:31:38Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "no_action",
+      "outcome": "no_action",
+      "at": "2026-03-21T17:49:19Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "none",
+      "outcome": "no_action",
+      "at": "2026-03-21T20:24:51Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "none",
+      "outcome": "escalate",
+      "at": "2026-03-21T20:29:28Z"
+    }
+  ],
+  "cartservice": [
+    {
+      "fault_type": "oomkilled",
+      "action_taken": "increase_memory limit to 512Mi and request to 256Mi",
+      "outcome": "success",
+      "at": "2026-03-21T16:27:24Z"
+    },
+    {
+      "fault_type": "config_error",
+      "action_taken": "fix_env_var updated REDIS_ADDR to 'redis-cart:6379'",
+      "outcome": "success",
+      "at": "2026-03-21T16:29:01Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "none",
+      "outcome": "escalate",
+      "at": "2026-03-21T16:49:07Z"
+    },
+    {
+      "fault_type": "network_partition",
+      "action_taken": "delete_chaos_object safekube-network-partition",
+      "outcome": "success",
+      "at": "2026-03-21T17:25:22Z"
+    },
+    {
+      "fault_type": "network_partition",
+      "action_taken": "delete_chaos_object(safekube-network-partition)",
+      "outcome": "success",
+      "at": "2026-03-21T17:30:16Z"
+    },
+    {
+      "fault_type": "dns_random_response",
+      "action_taken": "delete_chaos_object(namespace=staging, kind=DNSChaos, name=safekube-dns-random)",
+      "outcome": "success",
+      "at": "2026-03-21T17:51:28Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "none",
+      "outcome": "escalate",
+      "at": "2026-03-21T20:55:31Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "delete_chaos_object(namespace=staging, kind=NetworkChaos, name=safekube-network-partition)",
+      "outcome": "success",
+      "at": "2026-05-12T11:46:56Z"
+    },
+    {
+      "fault_type": "oomkilled",
+      "action_taken": "increase_memory(deployment=cartservice,new_limit=128Mi,new_request=64Mi)",
+      "outcome": "success",
+      "at": "2026-05-12T12:13:17Z"
+    },
+    {
+      "fault_type": "config_error",
+      "action_taken": "fix_env_var updated REDIS_ADDR to redis-cart:6379",
+      "outcome": "success",
+      "at": "2026-05-12T12:22:28Z"
+    }
+  ],
+  "shippingservice": [
+    {
+      "fault_type": "config_error",
+      "action_taken": "fix_service_selector updated shippingservice selector from app=shippingservice-broken to app=shippingservice",
+      "outcome": "success",
+      "at": "2026-03-18T22:27:38Z"
+    },
+    {
+      "fault_type": "config_error",
+      "action_taken": "fix_service_selector updated the service selector to the correct label",
+      "outcome": "success",
+      "at": "2026-03-21T16:37:21Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "no_action",
+      "outcome": "no_action",
+      "at": "2026-03-21T16:55:03Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "none",
+      "outcome": "escalate",
+      "at": "2026-03-21T17:37:11Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "delete_chaos_object called twice to remove NetworkChaos/safekube-packet-corrupt",
+      "outcome": "escalate",
+      "at": "2026-03-21T17:55:41Z"
+    },
+    {
+      "fault_type": "config_error",
+      "action_taken": "fix_service_selector updated service selector from {'app':'shippingservice-broken'} to {'app':'shippingservice'}",
+      "outcome": "success",
+      "at": "2026-05-12T11:51:21Z"
+    }
+  ],
+  "emailservice": [
+    {
+      "fault_type": "unknown",
+      "action_taken": "collect_diagnostics",
+      "outcome": "escalate",
+      "at": "2026-03-18T22:29:56Z"
+    },
+    {
+      "fault_type": "init_script_failure",
+      "action_taken": "No remedial action taken \u2014 requires code configuration change to remove failing init container",
+      "outcome": "escalate",
+      "at": "2026-03-19T10:12:57Z"
+    },
+    {
+      "fault_type": "init_script_failure",
+      "action_taken": "rollback_deployment to previous revision",
+      "outcome": "success",
+      "at": "2026-03-19T10:34:14Z"
+    },
+    {
+      "fault_type": "init_script_failure",
+      "action_taken": "rollback_deployment to previous revision",
+      "outcome": "success",
+      "at": "2026-03-19T17:00:49Z"
+    },
+    {
+      "fault_type": "init_script_failure",
+      "action_taken": "rollback_deployment to previous revision",
+      "outcome": "success",
+      "at": "2026-03-21T16:38:23Z"
+    },
+    {
+      "fault_type": "network_partition",
+      "action_taken": "collect_diagnostics",
+      "outcome": "no_action",
+      "at": "2026-03-21T16:58:49Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "no_action",
+      "outcome": "escalate",
+      "at": "2026-03-21T17:42:32Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "no_action",
+      "outcome": "no_action",
+      "at": "2026-03-21T20:31:59Z"
+    },
+    {
+      "fault_type": "crashloop",
+      "action_taken": "no_action",
+      "outcome": "no_action",
+      "at": "2026-05-12T11:49:12Z"
+    }
+  ],
+  "adservice": [
+    {
+      "fault_type": "image_pull_error",
+      "action_taken": "rollback_deployment to previous working image",
+      "outcome": "success",
+      "at": "2026-03-18T22:30:55Z"
+    },
+    {
+      "fault_type": "config_error",
+      "action_taken": "rollback_deployment to previous working image",
+      "outcome": "success",
+      "at": "2026-03-21T16:39:14Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "rollback_deployment to previous image",
+      "outcome": "success",
+      "at": "2026-03-21T16:51:18Z"
+    },
+    {
+      "fault_type": "clock_skew",
+      "action_taken": "delete_chaos_object(TimeChaos, safekube-clock-skew)",
+      "outcome": "success",
+      "at": "2026-03-21T17:32:32Z"
+    },
+    {
+      "fault_type": "hpa_issue",
+      "action_taken": "scale_up(adservice to 2 replicas)",
+      "outcome": "success",
+      "at": "2026-03-21T17:50:41Z"
+    }
+  ],
+  "paymentservice": [
+    {
+      "fault_type": "unknown",
+      "action_taken": "collect_diagnostics",
+      "outcome": "no_action",
+      "at": "2026-03-18T22:36:36Z"
+    },
+    {
+      "fault_type": "config_error",
+      "action_taken": "scale_up(paymentservice to 2 replicas) and uncordon_node",
+      "outcome": "success",
+      "at": "2026-03-19T16:35:37Z"
+    },
+    {
+      "fault_type": "missing_secret",
+      "action_taken": "no_action",
+      "outcome": "escalate",
+      "at": "2026-03-21T16:33:21Z"
+    },
+    {
+      "fault_type": "missing_secret",
+      "action_taken": "no_action",
+      "outcome": "escalate",
+      "at": "2026-03-21T16:56:02Z"
+    },
+    {
+      "fault_type": "clock_skew",
+      "action_taken": "delete_chaos_object(TimeChaos safekube-clock-skew-backward)",
+      "outcome": "success",
+      "at": "2026-03-21T17:37:56Z"
+    }
+  ],
+  "recommendationservice": [
+    {
+      "fault_type": "node_not_ready",
+      "action_taken": "uncordon_node(namespace=staging, service=recommendationservice, confidence=0.95)",
+      "outcome": "success",
+      "at": "2026-03-18T22:58:34Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "none",
+      "outcome": "escalate",
+      "at": "2026-03-19T10:36:54Z"
+    },
+    {
+      "fault_type": "hpa_issue",
+      "action_taken": "scale_up(deployment=recommendationservice, replicas=1)",
+      "outcome": "success",
+      "at": "2026-03-21T16:28:36Z"
+    },
+    {
+      "fault_type": "node_pressure",
+      "action_taken": "uncordon_node on node safekube-control-plane",
+      "outcome": "success",
+      "at": "2026-03-21T16:32:00Z"
+    },
+    {
+      "fault_type": "hpa_issue",
+      "action_taken": "patch_resource_quota increased cpu_limit to 5000m",
+      "outcome": "success",
+      "at": "2026-03-21T16:40:55Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "none",
+      "outcome": "escalate",
+      "at": "2026-03-21T20:33:52Z"
+    },
+    {
+      "fault_type": "unknown",
+      "action_taken": "uncordon_node for recommendationservice",
+      "outcome": "success",
+      "at": "2026-05-12T11:52:58Z"
+    },
+    {
+      "fault_type": "hpa_issue",
+      "action_taken": "patch_resource_quota increased CPU limit to 6000m",
+      "outcome": "success",
+      "at": "2026-05-12T12:05:35Z"
+    }
+  ]
+}

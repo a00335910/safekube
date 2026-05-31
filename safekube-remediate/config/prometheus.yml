@@ -1,0 +1,28 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  # Self-monitoring
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # SafeKube diagnosis service (when running locally)
+  - job_name: "safekube-diagnosis"
+    static_configs:
+      - targets: ["host.docker.internal:8002"]
+    metrics_path: /metrics
+
+  # If you have kubectl port-forward running for kube-state-metrics:
+  # kubectl port-forward -n monitoring svc/prometheus-stack-kube-state-metrics 8080:8080
+  - job_name: "kube-state-metrics"
+    static_configs:
+      - targets: ["host.docker.internal:8080"]
+
+  # If you have kubectl port-forward running for cadvisor (container metrics):
+  # kubectl port-forward -n monitoring svc/prometheus-stack-kube-prom-prometheus 9091:9090
+  # Then point safekube at localhost:9091 instead
+  - job_name: "cadvisor"
+    static_configs:
+      - targets: ["host.docker.internal:8081"]

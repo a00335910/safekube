@@ -30,8 +30,17 @@ class IncreaseMemoryAction:
             config.load_kube_config()
         self.apps_v1 = client.AppsV1Api()
 
-    async def execute(self, target_service: str, namespace: str, multiplier: int = 2, **kwargs) -> dict:
-        """Double the memory limit and request."""
+    async def execute(self, target_service: str, namespace: str,
+                      multiplier: int = 2,
+                      new_memory_limit: str = None,
+                      memory_limit: str = None,
+                      **kwargs) -> dict:
+        """Increase the memory limit.
+
+        Priority order for the new limit:
+          1. new_memory_limit / memory_limit  — explicit value from LLM (e.g. '128Mi')
+          2. multiplier                        — multiply current limit (default 2x)
+        """
         loop = asyncio.get_event_loop()
 
         def _get_current():
@@ -47,10 +56,19 @@ class IncreaseMemoryAction:
 
         current = await loop.run_in_executor(None, _get_current)
         current_limit_mib = parse_memory(current["limit"])
-        current_request_mib = parse_memory(current["request"])
 
-        new_limit = current_limit_mib * multiplier
-        new_request = current_request_mib * multiplier
+        # Respect explicit LLM recommendation if provided
+        explicit = new_memory_limit or memory_limit
+        if explicit:
+            new_limit = parse_memory(explicit)
+            # Ensure we actually increase, not decrease
+            if new_limit <= current_limit_mib:
+                new_limit = current_limit_mib * multiplier
+        else:
+            new_limit = current_limit_mib * multiplier
+
+        # Request = 50% of new limit
+        new_request = new_limit // 2
 
         def _patch():
             body = {

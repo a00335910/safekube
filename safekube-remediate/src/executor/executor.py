@@ -47,24 +47,24 @@ class Executor:
         3. Execute the action
         4. Verify + rollback if needed
         """
-        runbook = decision["selection"]["selected_runbook"]
-        action_type = runbook["action_type"]
-        service = incident_data.get("affected_service", "unknown")
-        namespace = incident_data.get("namespace", "staging")
+        # action comes from the LLM agent output via the decision pipeline
+        action = decision["selection"]["action"]
+        action_type = action["type"]
+        service = action.get("target_deployment", incident_data.get("affected_service", "unknown"))
+        namespace = action.get("namespace", incident_data.get("namespace", "staging"))
         incident_id = incident_data.get("id", "unknown")
 
         logger.info(
-            f"EXECUTING: {runbook['id']} ({runbook['name']}) on {service}",
+            f"EXECUTING: {action_type} on {service}/{namespace} (incident={incident_id})",
             extra={"incident_id": incident_id},
         )
 
         execution_record = {
             "incident_id": incident_id,
-            "runbook_id": runbook["id"],
-            "runbook_name": runbook["name"],
             "action_type": action_type,
             "target_service": service,
             "namespace": namespace,
+            "fault_type": decision["selection"].get("fault_type", "unknown"),
             "started_at": datetime.now(timezone.utc).isoformat(),
         }
 
@@ -90,7 +90,7 @@ class Executor:
 
         # Step 3: Execute
         try:
-            params = runbook.get("parameters", {})
+            params = action.get("parameters", {})
             action_result = await action.execute(
                 target_service=service,
                 namespace=namespace,

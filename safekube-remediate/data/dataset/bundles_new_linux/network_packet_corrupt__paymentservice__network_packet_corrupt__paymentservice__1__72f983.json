@@ -1,0 +1,1834 @@
+{
+  "run_id": "network_packet_corrupt__paymentservice__1__72f983",
+  "schema_version": "1.0",
+  "collected_at": "2026-03-15T02:23:24.693234+00:00",
+  "label": {
+    "fault_type": "network_packet_corrupt",
+    "fault_category": "network",
+    "target_service": "paymentservice",
+    "target_namespace": "staging",
+    "injection_time": "2026-03-15T02:22:23.463485+00:00",
+    "duration_seconds": 30,
+    "chaos_experiment_name": "sk-network-packet-corrupt-c6319b",
+    "chaos_kind": "NetworkChaos",
+    "severity": "medium",
+    "expected_signals": [
+      "network_error",
+      "grpc_error"
+    ],
+    "confidence": 1.0
+  },
+  "metrics_window": {
+    "service": "paymentservice",
+    "namespace": "staging",
+    "window_start": "2026-03-15T02:20:23.463485+00:00",
+    "window_end": "2026-03-15T02:24:23.463485+00:00",
+    "window_minutes": 4,
+    "pod_metrics": {
+      "paymentservice-59c49df799-jmrbt": {
+        "cpu_usage_millicores": {
+          "min": 0.3511452218141293,
+          "max": 1.0802423227554305,
+          "mean": 0.6881812425702943,
+          "last": 0.3511452218141293,
+          "trend": -0.7290971009413012,
+          "samples": 17
+        },
+        "memory_working_set_mib": {
+          "min": 23.30859375,
+          "max": 23.76171875,
+          "mean": 23.656939338235293,
+          "last": 23.69921875,
+          "trend": 0.390625,
+          "samples": 17
+        },
+        "memory_rss_mib": {
+          "min": 20.40625,
+          "max": 20.859375,
+          "mean": 20.752757352941178,
+          "last": 20.796875,
+          "trend": 0.390625,
+          "samples": 17
+        },
+        "restart_count": {
+          "min": 15.0,
+          "max": 15.0,
+          "mean": 15.0,
+          "last": 15.0,
+          "trend": 0.0,
+          "samples": 17
+        },
+        "restart_rate_10m": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "last": 0.0,
+          "trend": 0.0,
+          "samples": 17
+        },
+        "network_rx_bytes": {
+          "min": 132.59800488313783,
+          "max": 267.6154636938951,
+          "mean": 233.21108808551318,
+          "last": 132.59800488313783,
+          "trend": -104.4670334031857,
+          "samples": 17
+        },
+        "network_tx_bytes": {
+          "min": 106.32282419200915,
+          "max": 213.0737817012327,
+          "mean": 185.27248294598164,
+          "last": 106.32282419200915,
+          "trend": -80.25273071736372,
+          "samples": 17
+        },
+        "network_rx_errors": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "last": 0.0,
+          "trend": 0.0,
+          "samples": 17
+        },
+        "network_tx_errors": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "last": 0.0,
+          "trend": 0.0,
+          "samples": 17
+        }
+      }
+    },
+    "instant_state": {
+      "pod_phase": [
+        {
+          "metric": {
+            "__name__": "kube_pod_status_phase",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "staging",
+            "phase": "Pending",
+            "pod": "paymentservice-59c49df799-jmrbt",
+            "service": "prometheus-stack-kube-state-metrics",
+            "uid": "d5ab166e-5eb0-4842-ab1c-4ac2d6f649ac"
+          },
+          "value": [
+            1773541404.255,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_pod_status_phase",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "staging",
+            "phase": "Succeeded",
+            "pod": "paymentservice-59c49df799-jmrbt",
+            "service": "prometheus-stack-kube-state-metrics",
+            "uid": "d5ab166e-5eb0-4842-ab1c-4ac2d6f649ac"
+          },
+          "value": [
+            1773541404.255,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_pod_status_phase",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "staging",
+            "phase": "Failed",
+            "pod": "paymentservice-59c49df799-jmrbt",
+            "service": "prometheus-stack-kube-state-metrics",
+            "uid": "d5ab166e-5eb0-4842-ab1c-4ac2d6f649ac"
+          },
+          "value": [
+            1773541404.255,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_pod_status_phase",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "staging",
+            "phase": "Unknown",
+            "pod": "paymentservice-59c49df799-jmrbt",
+            "service": "prometheus-stack-kube-state-metrics",
+            "uid": "d5ab166e-5eb0-4842-ab1c-4ac2d6f649ac"
+          },
+          "value": [
+            1773541404.255,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_pod_status_phase",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "staging",
+            "phase": "Running",
+            "pod": "paymentservice-59c49df799-jmrbt",
+            "service": "prometheus-stack-kube-state-metrics",
+            "uid": "d5ab166e-5eb0-4842-ab1c-4ac2d6f649ac"
+          },
+          "value": [
+            1773541404.255,
+            "1"
+          ]
+        }
+      ],
+      "oom_events": [],
+      "resource_quota_used": [],
+      "resource_quota_hard": [],
+      "hpa_current_replicas": [],
+      "hpa_max_replicas": [],
+      "node_memory_pressure": [
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "MemoryPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker3",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773541404.609,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "MemoryPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-control-plane",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773541404.609,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "MemoryPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker2",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773541404.609,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "MemoryPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773541404.609,
+            "0"
+          ]
+        }
+      ],
+      "node_cpu_pressure": [
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "PIDPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker3",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773541404.671,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "PIDPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-control-plane",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773541404.671,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "PIDPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker2",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773541404.671,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "PIDPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773541404.671,
+            "0"
+          ]
+        }
+      ],
+      "node_disk_pressure": [
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "DiskPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker3",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773541404.691,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "DiskPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-control-plane",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773541404.691,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "DiskPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker2",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773541404.691,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "DiskPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.7:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker",
+            "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773541404.691,
+            "0"
+          ]
+        }
+      ]
+    },
+    "pre_fault_baseline": {
+      "metrics": {
+        "service": "paymentservice",
+        "namespace": "staging",
+        "window_start": "2026-03-15T02:17:23.463533+00:00",
+        "window_end": "2026-03-15T02:22:23.463533+00:00",
+        "window_minutes": 5,
+        "pod_metrics": {
+          "paymentservice-59c49df799-jmrbt": {
+            "cpu_usage_millicores": {
+              "min": 0.6362414377620703,
+              "max": 1.1781991039230701,
+              "mean": 0.85952865295465,
+              "last": 0.727832223751254,
+              "trend": -0.03372979485496341,
+              "samples": 21
+            },
+            "memory_working_set_mib": {
+              "min": 22.6796875,
+              "max": 23.75390625,
+              "mean": 23.196986607142858,
+              "last": 23.75390625,
+              "trend": 1.07421875,
+              "samples": 21
+            },
+            "memory_rss_mib": {
+              "min": 19.80859375,
+              "max": 20.82421875,
+              "mean": 20.303199404761905,
+              "last": 20.82421875,
+              "trend": 1.015625,
+              "samples": 21
+            },
+            "restart_count": {
+              "min": 15.0,
+              "max": 15.0,
+              "mean": 15.0,
+              "last": 15.0,
+              "trend": 0.0,
+              "samples": 21
+            },
+            "restart_rate_10m": {
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "last": 0.0,
+              "trend": 0.0,
+              "samples": 21
+            },
+            "network_rx_bytes": {
+              "min": 202.8099657857494,
+              "max": 267.6154636938951,
+              "mean": 237.77273915941961,
+              "last": 267.33591879905737,
+              "trend": 19.088292810332604,
+              "samples": 21
+            },
+            "network_tx_bytes": {
+              "min": 161.54055492774273,
+              "max": 213.0737817012327,
+              "mean": 189.14299211021793,
+              "last": 212.98547067228296,
+              "trend": 13.429191064128815,
+              "samples": 21
+            },
+            "network_rx_errors": {
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "last": 0.0,
+              "trend": 0.0,
+              "samples": 21
+            },
+            "network_tx_errors": {
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "last": 0.0,
+              "trend": 0.0,
+              "samples": 21
+            }
+          }
+        },
+        "instant_state": {
+          "pod_phase": [
+            {
+              "metric": {
+                "__name__": "kube_pod_status_phase",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "staging",
+                "phase": "Pending",
+                "pod": "paymentservice-59c49df799-jmrbt",
+                "service": "prometheus-stack-kube-state-metrics",
+                "uid": "d5ab166e-5eb0-4842-ab1c-4ac2d6f649ac"
+              },
+              "value": [
+                1773541343.518,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_pod_status_phase",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "staging",
+                "phase": "Succeeded",
+                "pod": "paymentservice-59c49df799-jmrbt",
+                "service": "prometheus-stack-kube-state-metrics",
+                "uid": "d5ab166e-5eb0-4842-ab1c-4ac2d6f649ac"
+              },
+              "value": [
+                1773541343.518,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_pod_status_phase",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "staging",
+                "phase": "Failed",
+                "pod": "paymentservice-59c49df799-jmrbt",
+                "service": "prometheus-stack-kube-state-metrics",
+                "uid": "d5ab166e-5eb0-4842-ab1c-4ac2d6f649ac"
+              },
+              "value": [
+                1773541343.518,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_pod_status_phase",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "staging",
+                "phase": "Unknown",
+                "pod": "paymentservice-59c49df799-jmrbt",
+                "service": "prometheus-stack-kube-state-metrics",
+                "uid": "d5ab166e-5eb0-4842-ab1c-4ac2d6f649ac"
+              },
+              "value": [
+                1773541343.518,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_pod_status_phase",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "staging",
+                "phase": "Running",
+                "pod": "paymentservice-59c49df799-jmrbt",
+                "service": "prometheus-stack-kube-state-metrics",
+                "uid": "d5ab166e-5eb0-4842-ab1c-4ac2d6f649ac"
+              },
+              "value": [
+                1773541343.518,
+                "1"
+              ]
+            }
+          ],
+          "oom_events": [],
+          "resource_quota_used": [],
+          "resource_quota_hard": [],
+          "hpa_current_replicas": [],
+          "hpa_max_replicas": [],
+          "node_memory_pressure": [
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "MemoryPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker3",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773541343.755,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "MemoryPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-control-plane",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773541343.755,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "MemoryPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker2",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773541343.755,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "MemoryPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773541343.755,
+                "0"
+              ]
+            }
+          ],
+          "node_cpu_pressure": [
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "PIDPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker3",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773541343.833,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "PIDPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-control-plane",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773541343.833,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "PIDPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker2",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773541343.833,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "PIDPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773541343.833,
+                "0"
+              ]
+            }
+          ],
+          "node_disk_pressure": [
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "DiskPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker3",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773541343.912,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "DiskPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-control-plane",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773541343.912,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "DiskPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker2",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773541343.912,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "DiskPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.7:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker",
+                "pod": "prometheus-stack-kube-state-metrics-84bc54d4c6-bfm8l",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773541343.912,
+                "0"
+              ]
+            }
+          ]
+        }
+      },
+      "events": {
+        "service": "paymentservice",
+        "namespace": "staging",
+        "window_seconds": 300,
+        "events": [
+          {
+            "reason": "Failed",
+            "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 82,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 82,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 82,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 82,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 81,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 81,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 81,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 81,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 81,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 81,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 81,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 81,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 81,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 81,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 81,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 81,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 80,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 80,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 79,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 79,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 76,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 76,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 71,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 71,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 60,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 60,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": null
+          },
+          {
+            "reason": "Failed",
+            "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+            "type": "Warning",
+            "count": 1,
+            "age_seconds": 40,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": "pod_failure"
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 40,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "paymentservice-59c49df799-jmrbt",
+            "fault_hint": null
+          }
+        ],
+        "reason_counts": {
+          "Failed": 14,
+          "Updated": 14
+        },
+        "fault_hints": [
+          "pod_failure"
+        ],
+        "warning_event_count": 14,
+        "total_event_count": 28,
+        "dominant_reason": "Failed"
+      },
+      "captured_at": "2026-03-15T02:22:24.007056+00:00"
+    }
+  },
+  "logs": {
+    "service": "paymentservice",
+    "namespace": "staging",
+    "since_seconds": 150,
+    "pod_logs": {
+      "paymentservice-59c49df799-jmrbt": {
+        "total_lines": 54,
+        "classified_lines": [
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773541265364,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"EUR\\\",\\\"units\\\":\\\"116\\\",\\\"nanos\\\":674038039},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"47",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773541265364,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-charge\",\"message\":\"Transaction processed: visa ending 7761     Amount: EUR116.674038039\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773541355254,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"TRY\\\",\\\"units\\\":\\\"644\\\",\\\"nanos\\\":596909333},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"40",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773541401057,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-server\",\"message\":\"PaymentService#Charge invoked with request {\\\"amount\\\":{\\\"currency_code\\\":\\\"GBP\\\",\\\"units\\\":\\\"485\\\",\\\"nanos\\\":857877042},\\\"credit_card\\\":{\\\"credit_card_number\\\":\\\"42",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"severity\":\"info\",\"time\":1773541401057,\"pid\":1,\"hostname\":\"paymentservice-59c49df799-jmrbt\",\"name\":\"paymentservice-charge\",\"message\":\"Transaction processed: visa ending 0956     Amount: GBP485.857877042\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          }
+        ],
+        "signal_counts": {
+          "permission_denied": 5
+        },
+        "error_line_count": 0,
+        "warning_line_count": 0
+      }
+    },
+    "aggregate_signals": {
+      "permission_denied": 5
+    },
+    "dominant_signal": "permission_denied"
+  },
+  "events": {
+    "service": "paymentservice",
+    "namespace": "staging",
+    "window_seconds": 150,
+    "events": [
+      {
+        "reason": "Failed",
+        "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 142,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 142,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 142,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 142,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 141,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 141,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 141,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 141,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 141,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 141,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 141,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 141,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 141,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 141,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 141,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 141,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 140,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 140,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 139,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 139,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 136,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 136,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 131,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 131,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 120,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 120,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 100,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 100,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 60,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 60,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set tc: failed to apply for pod staging/paymentservice-59c49df799-jmrbt: unable to set tcs for pod paymentservice-59c49df799-jmrbt",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 59,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 59,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "paymentservice-59c49df799-jmrbt",
+        "fault_hint": null
+      }
+    ],
+    "reason_counts": {
+      "Failed": 16,
+      "Updated": 16
+    },
+    "fault_hints": [
+      "pod_failure"
+    ],
+    "warning_event_count": 16,
+    "total_event_count": 32,
+    "dominant_reason": "Failed"
+  },
+  "dependency_impact": {
+    "faulted_service": "paymentservice",
+    "namespace": "staging",
+    "timestamp": "2026-03-15T02:23:24.607831+00:00",
+    "all_service_health": {
+      "adservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "cartservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "checkoutservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "currencyservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "emailservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "frontend": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "loadgenerator": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "opentelemetry-collector": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "paymentservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "productcatalogservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "recommendationservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "redis-cart": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "shippingservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      }
+    },
+    "pod_states": {
+      "adservice": [
+        {
+          "pod_name": "adservice-7df7dbd57d-rntwb",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 3
+            }
+          ]
+        }
+      ],
+      "cartservice": [
+        {
+          "pod_name": "cartservice-8664465f9b-fbxsb",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 9
+            }
+          ]
+        }
+      ],
+      "checkoutservice": [
+        {
+          "pod_name": "checkoutservice-847ffb7589-vbt5s",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 12
+            }
+          ]
+        }
+      ],
+      "currencyservice": [
+        {
+          "pod_name": "currencyservice-7964fc85c4-tstdz",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 3
+            }
+          ]
+        }
+      ],
+      "emailservice": [
+        {
+          "pod_name": "emailservice-7699fd699b-c99h9",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 7
+            }
+          ]
+        }
+      ],
+      "frontend": [
+        {
+          "pod_name": "frontend-7956f666f9-5bmxz",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 15
+            }
+          ]
+        }
+      ],
+      "loadgenerator": [
+        {
+          "pod_name": "loadgenerator-86977b998-xs5d4",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "main",
+              "ready": true,
+              "restart_count": 1
+            }
+          ]
+        }
+      ],
+      "opentelemetry-collector": [
+        {
+          "pod_name": "opentelemetry-collector-668fd685c-x654n",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "collector",
+              "ready": true,
+              "restart_count": 3
+            }
+          ]
+        }
+      ],
+      "paymentservice": [
+        {
+          "pod_name": "paymentservice-59c49df799-jmrbt",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 15
+            }
+          ]
+        }
+      ],
+      "productcatalogservice": [
+        {
+          "pod_name": "productcatalogservice-6c46b9d887-6bbk5",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 15
+            }
+          ]
+        }
+      ],
+      "recommendationservice": [
+        {
+          "pod_name": "recommendationservice-77c6ffdc69-nx6ks",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 11
+            }
+          ]
+        }
+      ],
+      "redis-cart": [
+        {
+          "pod_name": "redis-cart-558f8d8d44-sl6z5",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "redis",
+              "ready": true,
+              "restart_count": 3
+            }
+          ]
+        }
+      ],
+      "shippingservice": [
+        {
+          "pod_name": "shippingservice-79fdd87ff5-56xkl",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 3
+            }
+          ]
+        }
+      ]
+    },
+    "direct_dependencies": [],
+    "upstream_dependents": [
+      "checkoutservice"
+    ],
+    "impacted_services": {},
+    "cascade_depth": 0
+  }
+}

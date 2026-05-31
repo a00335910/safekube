@@ -1,0 +1,1626 @@
+{
+  "run_id": "network_latency_high__checkoutservice__1__48dc81",
+  "schema_version": "1.0",
+  "collected_at": "2026-03-15T02:48:41.424630+00:00",
+  "label": {
+    "fault_type": "network_latency_high",
+    "fault_category": "network",
+    "target_service": "checkoutservice",
+    "target_namespace": "staging",
+    "injection_time": "2026-03-15T02:46:11.007695+00:00",
+    "duration_seconds": 120,
+    "chaos_experiment_name": "sk-network-latency-high-38757e",
+    "chaos_kind": "NetworkChaos",
+    "severity": "high",
+    "expected_signals": [
+      "timeout",
+      "grpc_error"
+    ],
+    "confidence": 1.0
+  },
+  "metrics_window": {
+    "service": "checkoutservice",
+    "namespace": "staging",
+    "window_start": "2026-03-15T02:44:11.007695+00:00",
+    "window_end": "2026-03-15T02:50:11.007695+00:00",
+    "window_minutes": 6,
+    "pod_metrics": {
+      "checkoutservice-dcf4c5c7b-s7r8s": {
+        "cpu_usage_millicores": {
+          "min": 1.2950492514088652,
+          "max": 1.4834249999999998,
+          "mean": 1.420633083802955,
+          "last": 1.2950492514088652,
+          "trend": -0.1883757485911346,
+          "samples": 3
+        },
+        "memory_working_set_mib": {
+          "min": 3.1484375,
+          "max": 3.1484375,
+          "mean": 3.1484375,
+          "last": 3.1484375,
+          "trend": 0.0,
+          "samples": 7
+        },
+        "memory_rss_mib": {
+          "min": 2.15234375,
+          "max": 2.15234375,
+          "mean": 2.15234375,
+          "last": 2.15234375,
+          "trend": 0.0,
+          "samples": 7
+        },
+        "restart_count": {
+          "min": 4.0,
+          "max": 6.0,
+          "mean": 4.72,
+          "last": 6.0,
+          "trend": 2.0,
+          "samples": 25
+        },
+        "restart_rate_10m": {
+          "min": 4.103852631578947,
+          "max": 6.313695837529256,
+          "mean": 4.89666391832821,
+          "last": 6.176470588235295,
+          "trend": 1.9673400298824584,
+          "samples": 25
+        },
+        "network_rx_bytes": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "last": 0.0,
+          "trend": 0.0,
+          "samples": 25
+        },
+        "network_tx_bytes": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "last": 0.0,
+          "trend": 0.0,
+          "samples": 25
+        },
+        "network_rx_errors": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "last": 0.0,
+          "trend": 0.0,
+          "samples": 25
+        },
+        "network_tx_errors": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "last": 0.0,
+          "trend": 0.0,
+          "samples": 25
+        }
+      }
+    },
+    "instant_state": {
+      "pod_phase": [
+        {
+          "metric": {
+            "__name__": "kube_pod_status_phase",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "staging",
+            "phase": "Pending",
+            "pod": "checkoutservice-dcf4c5c7b-s7r8s",
+            "service": "prometheus-stack-kube-state-metrics",
+            "uid": "7bacb058-0c10-4c48-b6e1-50e97d943413"
+          },
+          "value": [
+            1773542921.31,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_pod_status_phase",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "staging",
+            "phase": "Succeeded",
+            "pod": "checkoutservice-dcf4c5c7b-s7r8s",
+            "service": "prometheus-stack-kube-state-metrics",
+            "uid": "7bacb058-0c10-4c48-b6e1-50e97d943413"
+          },
+          "value": [
+            1773542921.31,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_pod_status_phase",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "staging",
+            "phase": "Failed",
+            "pod": "checkoutservice-dcf4c5c7b-s7r8s",
+            "service": "prometheus-stack-kube-state-metrics",
+            "uid": "7bacb058-0c10-4c48-b6e1-50e97d943413"
+          },
+          "value": [
+            1773542921.31,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_pod_status_phase",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "staging",
+            "phase": "Unknown",
+            "pod": "checkoutservice-dcf4c5c7b-s7r8s",
+            "service": "prometheus-stack-kube-state-metrics",
+            "uid": "7bacb058-0c10-4c48-b6e1-50e97d943413"
+          },
+          "value": [
+            1773542921.31,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_pod_status_phase",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "staging",
+            "phase": "Running",
+            "pod": "checkoutservice-dcf4c5c7b-s7r8s",
+            "service": "prometheus-stack-kube-state-metrics",
+            "uid": "7bacb058-0c10-4c48-b6e1-50e97d943413"
+          },
+          "value": [
+            1773542921.31,
+            "1"
+          ]
+        }
+      ],
+      "oom_events": [],
+      "resource_quota_used": [],
+      "resource_quota_hard": [],
+      "hpa_current_replicas": [],
+      "hpa_max_replicas": [],
+      "node_memory_pressure": [
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "MemoryPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-control-plane",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773542921.41,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "MemoryPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker2",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773542921.41,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "MemoryPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773542921.41,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "MemoryPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker3",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773542921.41,
+            "0"
+          ]
+        }
+      ],
+      "node_cpu_pressure": [
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "PIDPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-control-plane",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773542921.42,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "PIDPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker2",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773542921.42,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "PIDPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773542921.42,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "PIDPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker3",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773542921.42,
+            "0"
+          ]
+        }
+      ],
+      "node_disk_pressure": [
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "DiskPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-control-plane",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773542921.422,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "DiskPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker2",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773542921.422,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "DiskPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773542921.422,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "DiskPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker3",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773542921.422,
+            "0"
+          ]
+        }
+      ]
+    },
+    "pre_fault_baseline": {
+      "metrics": {
+        "service": "checkoutservice",
+        "namespace": "staging",
+        "window_start": "2026-03-15T02:41:11.007825+00:00",
+        "window_end": "2026-03-15T02:46:11.007825+00:00",
+        "window_minutes": 5,
+        "pod_metrics": {
+          "checkoutservice-dcf4c5c7b-s7r8s": {
+            "cpu_usage_millicores": {
+              "min": 1.2950492514088652,
+              "max": 1.763350515182101,
+              "mean": 1.4965035380844236,
+              "last": 1.2950492514088652,
+              "trend": -0.4683012637732358,
+              "samples": 7
+            },
+            "memory_working_set_mib": {
+              "min": 3.58984375,
+              "max": 12.52734375,
+              "mean": 8.05859375,
+              "last": 12.52734375,
+              "trend": 8.9375,
+              "samples": 2
+            },
+            "memory_rss_mib": {
+              "min": 2.828125,
+              "max": 11.94140625,
+              "mean": 7.384765625,
+              "last": 11.94140625,
+              "trend": 9.11328125,
+              "samples": 2
+            },
+            "restart_count": {
+              "min": 0.0,
+              "max": 4.0,
+              "mean": 2.4761904761904763,
+              "last": 4.0,
+              "trend": 4.0,
+              "samples": 21
+            },
+            "restart_rate_10m": {
+              "min": 0.0,
+              "max": 4.209130558352837,
+              "mean": 2.5730661552177647,
+              "last": 4.209130558352837,
+              "trend": 4.209130558352837,
+              "samples": 21
+            },
+            "network_rx_bytes": {
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "last": 0.0,
+              "trend": 0.0,
+              "samples": 21
+            },
+            "network_tx_bytes": {
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "last": 0.0,
+              "trend": 0.0,
+              "samples": 21
+            },
+            "network_rx_errors": {
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "last": 0.0,
+              "trend": 0.0,
+              "samples": 21
+            },
+            "network_tx_errors": {
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "last": 0.0,
+              "trend": 0.0,
+              "samples": 21
+            }
+          }
+        },
+        "instant_state": {
+          "pod_phase": [
+            {
+              "metric": {
+                "__name__": "kube_pod_status_phase",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "staging",
+                "phase": "Pending",
+                "pod": "checkoutservice-dcf4c5c7b-s7r8s",
+                "service": "prometheus-stack-kube-state-metrics",
+                "uid": "7bacb058-0c10-4c48-b6e1-50e97d943413"
+              },
+              "value": [
+                1773542771.052,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_pod_status_phase",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "staging",
+                "phase": "Succeeded",
+                "pod": "checkoutservice-dcf4c5c7b-s7r8s",
+                "service": "prometheus-stack-kube-state-metrics",
+                "uid": "7bacb058-0c10-4c48-b6e1-50e97d943413"
+              },
+              "value": [
+                1773542771.052,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_pod_status_phase",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "staging",
+                "phase": "Failed",
+                "pod": "checkoutservice-dcf4c5c7b-s7r8s",
+                "service": "prometheus-stack-kube-state-metrics",
+                "uid": "7bacb058-0c10-4c48-b6e1-50e97d943413"
+              },
+              "value": [
+                1773542771.052,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_pod_status_phase",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "staging",
+                "phase": "Unknown",
+                "pod": "checkoutservice-dcf4c5c7b-s7r8s",
+                "service": "prometheus-stack-kube-state-metrics",
+                "uid": "7bacb058-0c10-4c48-b6e1-50e97d943413"
+              },
+              "value": [
+                1773542771.052,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_pod_status_phase",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "staging",
+                "phase": "Running",
+                "pod": "checkoutservice-dcf4c5c7b-s7r8s",
+                "service": "prometheus-stack-kube-state-metrics",
+                "uid": "7bacb058-0c10-4c48-b6e1-50e97d943413"
+              },
+              "value": [
+                1773542771.052,
+                "1"
+              ]
+            }
+          ],
+          "oom_events": [],
+          "resource_quota_used": [],
+          "resource_quota_hard": [],
+          "hpa_current_replicas": [],
+          "hpa_max_replicas": [],
+          "node_memory_pressure": [
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "MemoryPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-control-plane",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773542771.146,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "MemoryPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker2",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773542771.146,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "MemoryPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773542771.146,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "MemoryPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker3",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773542771.146,
+                "0"
+              ]
+            }
+          ],
+          "node_cpu_pressure": [
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "PIDPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-control-plane",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773542771.176,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "PIDPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker2",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773542771.176,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "PIDPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773542771.176,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "PIDPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker3",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773542771.176,
+                "0"
+              ]
+            }
+          ],
+          "node_disk_pressure": [
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "DiskPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-control-plane",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773542771.182,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "DiskPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker2",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773542771.182,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "DiskPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773542771.182,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "DiskPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker3",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773542771.182,
+                "0"
+              ]
+            }
+          ]
+        }
+      },
+      "events": {
+        "service": "checkoutservice",
+        "namespace": "staging",
+        "window_seconds": 300,
+        "events": [
+          {
+            "reason": "Created",
+            "message": "Container created",
+            "type": "Normal",
+            "count": 5,
+            "age_seconds": 180,
+            "involved_kind": "Pod",
+            "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+            "fault_hint": null
+          },
+          {
+            "reason": "Started",
+            "message": "Container started",
+            "type": "Normal",
+            "count": 5,
+            "age_seconds": 180,
+            "involved_kind": "Pod",
+            "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+            "fault_hint": null
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 291,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+            "fault_hint": null
+          },
+          {
+            "reason": "Unhealthy",
+            "message": "Liveness probe failed: timeout: failed to connect service \"10.244.2.7:5050\" within 1s: context deadline exceeded",
+            "type": "Warning",
+            "count": 10,
+            "age_seconds": 200,
+            "involved_kind": "Pod",
+            "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+            "fault_hint": "readiness_probe_fail"
+          },
+          {
+            "reason": "Unhealthy",
+            "message": "Readiness probe failed: timeout: failed to connect service \"10.244.2.7:5050\" within 1s: context deadline exceeded",
+            "type": "Warning",
+            "count": 15,
+            "age_seconds": 197,
+            "involved_kind": "Pod",
+            "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+            "fault_hint": "readiness_probe_fail"
+          },
+          {
+            "reason": "Killing",
+            "message": "Container server failed liveness probe, will be restarted",
+            "type": "Normal",
+            "count": 4,
+            "age_seconds": 180,
+            "involved_kind": "Pod",
+            "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+            "fault_hint": "pod_kill"
+          },
+          {
+            "reason": "Pulled",
+            "message": "Container image \"us-central1-docker.pkg.dev/google-samples/microservices-demo/checkoutservice:v0.10.5\" already present on machine and can be accessed by the pod",
+            "type": "Normal",
+            "count": 4,
+            "age_seconds": 180,
+            "involved_kind": "Pod",
+            "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+            "fault_hint": null
+          },
+          {
+            "reason": "Updated",
+            "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+            "type": "Normal",
+            "count": 1,
+            "age_seconds": 171,
+            "involved_kind": "PodNetworkChaos",
+            "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+            "fault_hint": null
+          }
+        ],
+        "reason_counts": {
+          "Created": 5,
+          "Started": 5,
+          "Updated": 2,
+          "Unhealthy": 25,
+          "Killing": 4,
+          "Pulled": 4
+        },
+        "fault_hints": [
+          "readiness_probe_fail",
+          "pod_kill"
+        ],
+        "warning_event_count": 25,
+        "total_event_count": 8,
+        "dominant_reason": "Unhealthy"
+      },
+      "captured_at": "2026-03-15T02:46:11.185017+00:00"
+    }
+  },
+  "logs": {
+    "service": "checkoutservice",
+    "namespace": "staging",
+    "since_seconds": 240,
+    "pod_logs": {
+      "checkoutservice-dcf4c5c7b-s7r8s": {
+        "total_lines": 4,
+        "classified_lines": [
+          {
+            "line": "{\"message\":\"service config: \\u0026{UnimplementedCheckoutServiceServer:{} productCatalogSvcAddr:productcatalogservice:3550 productCatalogSvcConn:0xc0002d6408 cartSvcAddr:cartservice:7070 cartSvcConn:0xc0002d6808 currencySvcAddr:currencyservice:7000 currencySvcConn:0xc0002d6c08 shippingSvcAddr:shippin",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          }
+        ],
+        "signal_counts": {
+          "http_5xx": 1
+        },
+        "error_line_count": 0,
+        "warning_line_count": 0
+      }
+    },
+    "aggregate_signals": {
+      "http_5xx": 1
+    },
+    "dominant_signal": "http_5xx"
+  },
+  "events": {
+    "service": "checkoutservice",
+    "namespace": "staging",
+    "window_seconds": 240,
+    "events": [
+      {
+        "reason": "Created",
+        "message": "Container created",
+        "type": "Normal",
+        "count": 7,
+        "age_seconds": 10,
+        "involved_kind": "Pod",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": null
+      },
+      {
+        "reason": "Started",
+        "message": "Container started",
+        "type": "Normal",
+        "count": 7,
+        "age_seconds": 9,
+        "involved_kind": "Pod",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": null
+      },
+      {
+        "reason": "Unhealthy",
+        "message": "Readiness probe failed: timeout: failed to connect service \"10.244.2.7:5050\" within 1s: context deadline exceeded",
+        "type": "Warning",
+        "count": 21,
+        "age_seconds": 137,
+        "involved_kind": "Pod",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": "readiness_probe_fail"
+      },
+      {
+        "reason": "Killing",
+        "message": "Container server failed liveness probe, will be restarted",
+        "type": "Normal",
+        "count": 6,
+        "age_seconds": 90,
+        "involved_kind": "Pod",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": "pod_kill"
+      },
+      {
+        "reason": "Pulled",
+        "message": "Container image \"us-central1-docker.pkg.dev/google-samples/microservices-demo/checkoutservice:v0.10.5\" already present on machine and can be accessed by the pod",
+        "type": "Normal",
+        "count": 6,
+        "age_seconds": 10,
+        "involved_kind": "Pod",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": null
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 150,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-dcf4c5c7b-s7r8s: unable to flush ip sets for pod checkoutservice-dcf4c5c7b-s7r8s",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 30,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 30,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-dcf4c5c7b-s7r8s: unable to flush ip sets for pod checkoutservice-dcf4c5c7b-s7r8s",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 30,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 30,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-dcf4c5c7b-s7r8s: unable to flush ip sets for pod checkoutservice-dcf4c5c7b-s7r8s",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 30,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 30,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-dcf4c5c7b-s7r8s: unable to flush ip sets for pod checkoutservice-dcf4c5c7b-s7r8s",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 30,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 30,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-dcf4c5c7b-s7r8s: unable to flush ip sets for pod checkoutservice-dcf4c5c7b-s7r8s",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 30,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 30,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-dcf4c5c7b-s7r8s: unable to flush ip sets for pod checkoutservice-dcf4c5c7b-s7r8s",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 30,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 30,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-dcf4c5c7b-s7r8s: unable to flush ip sets for pod checkoutservice-dcf4c5c7b-s7r8s",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 30,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 30,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-dcf4c5c7b-s7r8s: unable to flush ip sets for pod checkoutservice-dcf4c5c7b-s7r8s",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 30,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 30,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-dcf4c5c7b-s7r8s: unable to flush ip sets for pod checkoutservice-dcf4c5c7b-s7r8s",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 29,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 29,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-dcf4c5c7b-s7r8s: unable to flush ip sets for pod checkoutservice-dcf4c5c7b-s7r8s",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 28,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 28,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-dcf4c5c7b-s7r8s: unable to flush ip sets for pod checkoutservice-dcf4c5c7b-s7r8s",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 25,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 25,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-dcf4c5c7b-s7r8s: unable to flush ip sets for pod checkoutservice-dcf4c5c7b-s7r8s",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 20,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 20,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": null
+      },
+      {
+        "reason": "Failed",
+        "message": "Failed to set ipsets: failed to apply for pod staging/checkoutservice-dcf4c5c7b-s7r8s: unable to flush ip sets for pod checkoutservice-dcf4c5c7b-s7r8s",
+        "type": "Warning",
+        "count": 1,
+        "age_seconds": 10,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": "pod_failure"
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 10,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "checkoutservice-dcf4c5c7b-s7r8s",
+        "fault_hint": null
+      }
+    ],
+    "reason_counts": {
+      "Created": 7,
+      "Started": 7,
+      "Unhealthy": 21,
+      "Killing": 6,
+      "Pulled": 6,
+      "Updated": 14,
+      "Failed": 13
+    },
+    "fault_hints": [
+      "readiness_probe_fail",
+      "pod_kill",
+      "pod_failure"
+    ],
+    "warning_event_count": 34,
+    "total_event_count": 32,
+    "dominant_reason": "Unhealthy"
+  },
+  "dependency_impact": {
+    "faulted_service": "checkoutservice",
+    "namespace": "staging",
+    "timestamp": "2026-03-15T02:48:41.419766+00:00",
+    "all_service_health": {
+      "adservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "cartservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "checkoutservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 0,
+        "available_replicas": 0,
+        "degraded": true,
+        "completely_down": true
+      },
+      "currencyservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "emailservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "frontend": {
+        "desired_replicas": 1,
+        "ready_replicas": 0,
+        "available_replicas": 0,
+        "degraded": true,
+        "completely_down": true
+      },
+      "loadgenerator": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "paymentservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "productcatalogservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "recommendationservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "redis-cart": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "shippingservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      }
+    },
+    "pod_states": {
+      "adservice": [
+        {
+          "pod_name": "adservice-64dd5464b8-m696s",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "cartservice": [
+        {
+          "pod_name": "cartservice-7956c8c845-mgjbd",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 30
+            }
+          ]
+        }
+      ],
+      "checkoutservice": [
+        {
+          "pod_name": "checkoutservice-dcf4c5c7b-s7r8s",
+          "phase": "Running",
+          "ready": false,
+          "containers": [
+            {
+              "name": "server",
+              "ready": false,
+              "restart_count": 6
+            }
+          ]
+        }
+      ],
+      "currencyservice": [
+        {
+          "pod_name": "currencyservice-8fdf6cf9d-fmvpc",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "emailservice": [
+        {
+          "pod_name": "emailservice-588bb96b8-59hs8",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "frontend": [
+        {
+          "pod_name": "frontend-759775d795-fm6hp",
+          "phase": "Running",
+          "ready": false,
+          "containers": [
+            {
+              "name": "server",
+              "ready": false,
+              "restart_count": 9,
+              "waiting_reason": "CrashLoopBackOff"
+            }
+          ]
+        }
+      ],
+      "loadgenerator": [
+        {
+          "pod_name": "loadgenerator-5c7cbd94ff-hsv7j",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "main",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "paymentservice": [
+        {
+          "pod_name": "paymentservice-66c65775b-rfsbp",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "productcatalogservice": [
+        {
+          "pod_name": "productcatalogservice-c4cfd98fb-v5ljm",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "recommendationservice": [
+        {
+          "pod_name": "recommendationservice-b5b5bfc56-xcwcq",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "redis-cart": [
+        {
+          "pod_name": "redis-cart-6899b65948-2prhj",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "redis",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "shippingservice": [
+        {
+          "pod_name": "shippingservice-5dcc4d7bd-z72df",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ]
+    },
+    "direct_dependencies": [
+      "cartservice",
+      "shippingservice",
+      "currencyservice",
+      "emailservice",
+      "paymentservice",
+      "productcatalogservice"
+    ],
+    "upstream_dependents": [
+      "frontend"
+    ],
+    "impacted_services": {
+      "frontend": {
+        "health": {
+          "desired_replicas": 1,
+          "ready_replicas": 0,
+          "available_replicas": 0,
+          "degraded": true,
+          "completely_down": true
+        },
+        "relationship": "upstream_dependent"
+      },
+      "checkoutservice": {
+        "health": {
+          "desired_replicas": 1,
+          "ready_replicas": 0,
+          "available_replicas": 0,
+          "degraded": true,
+          "completely_down": true
+        },
+        "relationship": "faulted"
+      }
+    },
+    "cascade_depth": 2
+  }
+}

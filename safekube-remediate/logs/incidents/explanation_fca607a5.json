@@ -1,0 +1,49 @@
+{
+  "incident_id": "fca607a5",
+  "summary": "CRASHLOOP on cartservice/staging -> Classified as oomkilled (85% confidence) -> Root cause: cartservice pods were OOMKilled due to insufficient memory limit of 10Mi -> Action: increase_memory(limit to 128Mi, request to 64Mi) -> Outcome: SUCCESS",
+  "phases": {
+    "1_detection": {
+      "title": "Detection",
+      "signal": "crashloop",
+      "service": "cartservice",
+      "namespace": "staging",
+      "restart_count": 2,
+      "waiting_reason": "CrashLoopBackOff",
+      "terminated_reason": "Error",
+      "memory_limit": "10Mi",
+      "detected_at": "2026-03-16T21:52:20.719249+00:00"
+    },
+    "2_investigation": {
+      "title": "Investigation",
+      "tool_calls_made": 8,
+      "tool_trace": [
+        "get_k8s_events(namespace='staging', service='cartservice', limit=20)",
+        "get_pod_status(namespace='staging', service='cartservice')",
+        "get_pod_logs(namespace='staging', pod_name='cartservice-6db6cb5574-ss69j', previous=True)",
+        "get_pod_logs(namespace='staging', pod_name='cartservice-6db6cb5574-ss69j', previous=False)",
+        "get_resource_config(namespace='staging', deployment='cartservice')",
+        "get_service_endpoints(namespace='staging', service='redis-cart')",
+        "increase_memory(namespace='staging', deployment='cartservice', new_limit='128Mi', new_request='64Mi')",
+        "get_pod_status(namespace='staging', service='cartservice')"
+      ],
+      "model": "o4-mini"
+    },
+    "3_classification": {
+      "title": "Classification",
+      "fault_type": "oomkilled",
+      "confidence": 0.85,
+      "reasoning": "Detected CrashLoopBackOff with no logs, low 10Mi limit likely caused OOM; increased to 128Mi per remediation rules and pods are now running"
+    },
+    "4_action": {
+      "title": "Action",
+      "action_taken": "increase_memory(limit to 128Mi, request to 64Mi)",
+      "outcome": "success"
+    },
+    "5_outcome": {
+      "title": "Outcome",
+      "outcome": "success",
+      "mttr_seconds": 34.4,
+      "resolved_at": "2026-03-16T21:52:55.092495+00:00"
+    }
+  }
+}

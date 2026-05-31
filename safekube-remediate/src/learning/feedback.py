@@ -12,34 +12,33 @@ class FeedbackEngine:
     def __init__(self):
         self.store = LearningStore()
 
-    async def get_risk_adjustment(self, incident_type: str, runbook_id: str) -> float:
+    async def get_risk_adjustment(self, incident_type: str, action_type: str) -> float:
         """Get historical success rate for the Risk Scorer's Hsuccess factor."""
-        rate = await self.store.get_historical_success(incident_type, runbook_id)
+        rate = await self.store.get_historical_success(incident_type, action_type)
         logger.info(
-            f"Hsuccess for {incident_type}+{runbook_id}: {rate:.4f}",
+            f"Hsuccess for {incident_type}+{action_type}: {rate:.4f}",
             extra={"incident_id": None},
         )
         return rate
 
-    async def get_runbook_demotion_list(self, failure_threshold: float = 0.4) -> list[dict]:
-        """Find runbooks that fail >40% of the time for specific root causes.
+    async def get_action_failure_list(self, failure_threshold: float = 0.4) -> list[dict]:
+        """Find action types that fail >40% of the time for specific fault types.
 
-        Returns list of runbook+root_cause combinations to demote.
+        Returns list of action_type+fault_type combinations with high failure rates.
         """
-        from sqlalchemy import select, func, and_, Float
+        from sqlalchemy import select, func, and_, case
         from src.common.database import async_session
         from src.learning.store import LearningRecord
 
         async with async_session() as session:
-            from sqlalchemy import case
             result = await session.execute(
                 select(
-                    LearningRecord.runbook_id,
+                    LearningRecord.action_type,
                     LearningRecord.root_cause,
                     func.count(LearningRecord.id).label("total"),
                     func.sum(case((LearningRecord.outcome == "resolved", 1), else_=0)).label("resolved"),
                 ).group_by(
-                    LearningRecord.runbook_id,
+                    LearningRecord.action_type,
                     LearningRecord.root_cause,
                 ).having(func.count(LearningRecord.id) >= 3)  # Minimum 3 attempts
             )
@@ -52,14 +51,14 @@ class FeedbackEngine:
 
                 if failure_rate > failure_threshold:
                     demotions.append({
-                        "runbook_id": row.runbook_id,
+                        "action_type": row.action_type,
                         "root_cause": row.root_cause,
                         "failure_rate": round(failure_rate, 4),
                         "total_attempts": total,
                         "resolved": resolved,
                     })
                     logger.warning(
-                        f"DEMOTION: {row.runbook_id} for {row.root_cause} "
+                        f"HIGH FAILURE: {row.action_type} for {row.root_cause} "
                         f"has {failure_rate:.1%} failure rate ({total} attempts)",
                         extra={"incident_id": None},
                     )

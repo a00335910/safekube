@@ -30,7 +30,7 @@ async def check_drift():
 
 @router.get("/demotions")
 async def get_demotions():
-    return await feedback.get_runbook_demotion_list()
+    return await feedback.get_action_failure_list()
 
 
 @router.get("/retraining")

@@ -30,15 +30,16 @@ class PolicyEngine:
         """Validate a proposed action against all policies.
 
         Args:
-            action: The proposed remediation (runbook + parameters)
+            action: The proposed remediation (LLM action dict with type, target_deployment, namespace, parameters)
             incident_data: The incident context
 
         Returns:
             dict with: allowed (bool), reason (str), violated_rule (str or None)
         """
         namespace = incident_data.get("namespace", "")
-        runbook = action.get("selected_runbook", {})
-        service = incident_data.get("affected_service", "")
+        # action is the LLM-output action dict: {type, target_deployment, namespace, parameters}
+        action_type = action.get("type", "")
+        service = action.get("target_deployment", incident_data.get("affected_service", ""))
 
         # Check 1: Namespace whitelist
         if namespace not in self.policies["namespace_whitelist"]:
@@ -48,7 +49,6 @@ class PolicyEngine:
             )
 
         # Check 2: Protected resources
-        action_type = runbook.get("action_type", "")
         if action_type in ("modify_secret", "modify_rbac", "modify_pv"):
             return self._deny(
                 f"Action type '{action_type}' touches protected resources",
@@ -61,7 +61,7 @@ class PolicyEngine:
             current_replicas = deployment_ctx.get("current_replicas", 1)
             max_multiplier = self.policies["scaling_limits"]["max_multiplier"]
             max_replicas = self.policies["scaling_limits"]["max_replicas"]
-            new_replicas = current_replicas + runbook.get("parameters", {}).get("increment", 1)
+            new_replicas = current_replicas + action.get("parameters", {}).get("increment", 1)
 
             if new_replicas > current_replicas * max_multiplier:
                 return self._deny(
@@ -86,7 +86,7 @@ class PolicyEngine:
 
         # All checks passed
         logger.info(
-            f"Policy ALLOWED: {runbook.get('id', 'unknown')} on {service} in {namespace}",
+            f"Policy ALLOWED: {action_type} on {service} in {namespace}",
             extra={"incident_id": incident_data.get("id")},
         )
         return {"allowed": True, "reason": "All policy checks passed", "violated_rule": None}

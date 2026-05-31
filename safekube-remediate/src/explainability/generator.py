@@ -37,7 +37,7 @@ class ExplainabilityGenerator:
 
         risk = decision.get("risk", {})
         selection = decision.get("selection", {})
-        runbook = selection.get("selected_runbook", {})
+        action = selection.get("action", {})
         verification = execution_result.get("verification", {})
 
         phases = {
@@ -56,32 +56,26 @@ class ExplainabilityGenerator:
             "classification": {
                 "phase": 2,
                 "title": "Classification",
-                "predicted_type": classification.get("predicted_type"),
-                "confidence": classification.get("confidence"),
-                "top_3": classification.get("top_3", []),
-                "needs_review": classification.get("needs_review", False),
-                "model": "SetFit (all-MiniLM-L6-v2)",
+                "fault_type": classification.get("fault_type"),
+                "confidence": classification.get("fault_confidence"),
+                "model": "gpt-4o-mini (unified)",
             },
             "diagnosis": {
                 "phase": 3,
                 "title": "Diagnosis",
                 "root_cause": diagnosis.get("root_cause"),
-                "confidence": diagnosis.get("confidence"),
-                "reasoning_chain": diagnosis.get("reasoning_chain", []),
-                "contributing_factors": diagnosis.get("contributing_factors", []),
-                "is_fallback": diagnosis.get("is_fallback", False),
+                "severity": diagnosis.get("severity"),
+                "reasoning": diagnosis.get("reasoning"),
                 "model": "gpt-4o-mini",
             },
             "decision": {
                 "phase": 4,
                 "title": "Decision",
-                "selected_runbook_id": runbook.get("id"),
-                "selected_runbook_name": runbook.get("name"),
+                "action_type": action.get("type"),
+                "target_deployment": action.get("target_deployment"),
+                "action_parameters": action.get("parameters", {}),
                 "selection_reasoning": selection.get("reasoning"),
-                "alternatives": [
-                    {"id": a["runbook"]["id"], "name": a["runbook"]["name"]}
-                    for a in selection.get("alternatives", [])
-                ],
+                "fault_type": selection.get("fault_type"),
                 "policy_allowed": decision.get("policy_result", {}).get("allowed"),
                 "policy_reason": decision.get("policy_result", {}).get("reason"),
                 "risk_score": risk.get("risk_score"),
@@ -113,9 +107,9 @@ class ExplainabilityGenerator:
         # Generate summary
         summary = (
             f"{phases['detection']['trigger_type'].upper()} on {phases['detection']['affected_service']} -> "
-            f"Classified as {phases['classification']['predicted_type']} ({phases['classification']['confidence']}) -> "
+            f"Classified as {phases['classification']['fault_type']} ({phases['classification']['confidence']}) -> "
             f"Root cause: {phases['diagnosis']['root_cause']} -> "
-            f"Applied {phases['decision']['selected_runbook_name']} -> "
+            f"Applied {phases['decision']['action_type']} -> "
             f"Outcome: {phases['outcome']['outcome'].upper()}"
         )
 

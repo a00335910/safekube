@@ -1,0 +1,2047 @@
+{
+  "run_id": "network_partition__frontend__0__bc6c31",
+  "schema_version": "1.0",
+  "collected_at": "2026-03-15T06:33:26.016418+00:00",
+  "label": {
+    "fault_type": "network_partition",
+    "fault_category": "network",
+    "target_service": "frontend",
+    "target_namespace": "staging",
+    "injection_time": "2026-03-15T06:31:55.416570+00:00",
+    "duration_seconds": 60,
+    "chaos_experiment_name": "sk-network-partition-e769e2",
+    "chaos_kind": "NetworkChaos",
+    "severity": "critical",
+    "expected_signals": [
+      "connection_refused",
+      "network_error"
+    ],
+    "confidence": 1.0
+  },
+  "metrics_window": {
+    "service": "frontend",
+    "namespace": "staging",
+    "window_start": "2026-03-15T06:29:55.416570+00:00",
+    "window_end": "2026-03-15T06:34:55.416570+00:00",
+    "window_minutes": 5,
+    "pod_metrics": {
+      "frontend-759775d795-fm6hp": {
+        "cpu_usage_millicores": {
+          "min": 1.8589806470330632,
+          "max": 3.783432089439493,
+          "mean": 2.8370697598488817,
+          "last": 2.9073700802292266,
+          "trend": 1.0385899815986426,
+          "samples": 10
+        },
+        "memory_working_set_mib": {
+          "min": 3.26953125,
+          "max": 17.94140625,
+          "mean": 14.91796875,
+          "last": 17.94140625,
+          "trend": 14.671875,
+          "samples": 11
+        },
+        "memory_rss_mib": {
+          "min": 2.54296875,
+          "max": 17.44140625,
+          "mean": 14.419389204545455,
+          "last": 17.44140625,
+          "trend": 14.8984375,
+          "samples": 11
+        },
+        "restart_count": {
+          "min": 32.0,
+          "max": 33.0,
+          "mean": 32.42857142857143,
+          "last": 33.0,
+          "trend": 1.0,
+          "samples": 21
+        },
+        "restart_rate_10m": {
+          "min": 0.0,
+          "max": 1.0640522883476355,
+          "mean": 0.4500877401607176,
+          "last": 1.0640522883476355,
+          "trend": 1.0640522883476355,
+          "samples": 21
+        },
+        "network_rx_bytes": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "last": 0.0,
+          "trend": 0.0,
+          "samples": 21
+        },
+        "network_tx_bytes": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "last": 0.0,
+          "trend": 0.0,
+          "samples": 21
+        },
+        "network_rx_errors": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "last": 0.0,
+          "trend": 0.0,
+          "samples": 21
+        },
+        "network_tx_errors": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "last": 0.0,
+          "trend": 0.0,
+          "samples": 21
+        }
+      }
+    },
+    "instant_state": {
+      "pod_phase": [
+        {
+          "metric": {
+            "__name__": "kube_pod_status_phase",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "staging",
+            "phase": "Pending",
+            "pod": "frontend-759775d795-fm6hp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "uid": "4fab6983-57eb-41a3-83e9-0bac9033bb37"
+          },
+          "value": [
+            1773556405.877,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_pod_status_phase",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "staging",
+            "phase": "Succeeded",
+            "pod": "frontend-759775d795-fm6hp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "uid": "4fab6983-57eb-41a3-83e9-0bac9033bb37"
+          },
+          "value": [
+            1773556405.877,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_pod_status_phase",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "staging",
+            "phase": "Failed",
+            "pod": "frontend-759775d795-fm6hp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "uid": "4fab6983-57eb-41a3-83e9-0bac9033bb37"
+          },
+          "value": [
+            1773556405.877,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_pod_status_phase",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "staging",
+            "phase": "Unknown",
+            "pod": "frontend-759775d795-fm6hp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "uid": "4fab6983-57eb-41a3-83e9-0bac9033bb37"
+          },
+          "value": [
+            1773556405.877,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_pod_status_phase",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "staging",
+            "phase": "Running",
+            "pod": "frontend-759775d795-fm6hp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "uid": "4fab6983-57eb-41a3-83e9-0bac9033bb37"
+          },
+          "value": [
+            1773556405.877,
+            "1"
+          ]
+        }
+      ],
+      "oom_events": [],
+      "resource_quota_used": [],
+      "resource_quota_hard": [],
+      "hpa_current_replicas": [],
+      "hpa_max_replicas": [],
+      "node_memory_pressure": [
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "MemoryPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-control-plane",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773556405.983,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "MemoryPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker2",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773556405.983,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "MemoryPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773556405.983,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "MemoryPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker3",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773556405.983,
+            "0"
+          ]
+        }
+      ],
+      "node_cpu_pressure": [
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "PIDPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-control-plane",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773556406.011,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "PIDPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker2",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773556406.011,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "PIDPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773556406.011,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "PIDPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker3",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773556406.011,
+            "0"
+          ]
+        }
+      ],
+      "node_disk_pressure": [
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "DiskPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-control-plane",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773556406.014,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "DiskPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker2",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773556406.014,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "DiskPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773556406.014,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_node_status_condition",
+            "condition": "DiskPressure",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.3.2:8080",
+            "job": "kube-state-metrics",
+            "namespace": "monitoring",
+            "node": "safekube-worker3",
+            "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+            "service": "prometheus-stack-kube-state-metrics",
+            "status": "true"
+          },
+          "value": [
+            1773556406.014,
+            "0"
+          ]
+        }
+      ]
+    },
+    "pre_fault_baseline": {
+      "metrics": {
+        "service": "frontend",
+        "namespace": "staging",
+        "window_start": "2026-03-15T06:26:55.416752+00:00",
+        "window_end": "2026-03-15T06:31:55.416752+00:00",
+        "window_minutes": 5,
+        "pod_metrics": {
+          "frontend-759775d795-fm6hp": {
+            "cpu_usage_millicores": {
+              "min": 1.4134590764682438,
+              "max": 4.775156789343173,
+              "mean": 2.8851409801094485,
+              "last": 1.4134590764682438,
+              "trend": -1.9789840556036231,
+              "samples": 21
+            },
+            "memory_working_set_mib": {
+              "min": 24.83984375,
+              "max": 24.87109375,
+              "mean": 24.859188988095237,
+              "last": 24.86328125,
+              "trend": 0.0234375,
+              "samples": 21
+            },
+            "memory_rss_mib": {
+              "min": 24.25390625,
+              "max": 24.27734375,
+              "mean": 24.27157738095238,
+              "last": 24.27734375,
+              "trend": 0.0234375,
+              "samples": 21
+            },
+            "restart_count": {
+              "min": 32.0,
+              "max": 32.0,
+              "mean": 32.0,
+              "last": 32.0,
+              "trend": 0.0,
+              "samples": 21
+            },
+            "restart_rate_10m": {
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "last": 0.0,
+              "trend": 0.0,
+              "samples": 21
+            },
+            "network_rx_bytes": {
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "last": 0.0,
+              "trend": 0.0,
+              "samples": 21
+            },
+            "network_tx_bytes": {
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "last": 0.0,
+              "trend": 0.0,
+              "samples": 21
+            },
+            "network_rx_errors": {
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "last": 0.0,
+              "trend": 0.0,
+              "samples": 21
+            },
+            "network_tx_errors": {
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "last": 0.0,
+              "trend": 0.0,
+              "samples": 21
+            }
+          }
+        },
+        "instant_state": {
+          "pod_phase": [
+            {
+              "metric": {
+                "__name__": "kube_pod_status_phase",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "staging",
+                "phase": "Pending",
+                "pod": "frontend-759775d795-fm6hp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "uid": "4fab6983-57eb-41a3-83e9-0bac9033bb37"
+              },
+              "value": [
+                1773556315.458,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_pod_status_phase",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "staging",
+                "phase": "Succeeded",
+                "pod": "frontend-759775d795-fm6hp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "uid": "4fab6983-57eb-41a3-83e9-0bac9033bb37"
+              },
+              "value": [
+                1773556315.458,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_pod_status_phase",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "staging",
+                "phase": "Failed",
+                "pod": "frontend-759775d795-fm6hp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "uid": "4fab6983-57eb-41a3-83e9-0bac9033bb37"
+              },
+              "value": [
+                1773556315.458,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_pod_status_phase",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "staging",
+                "phase": "Unknown",
+                "pod": "frontend-759775d795-fm6hp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "uid": "4fab6983-57eb-41a3-83e9-0bac9033bb37"
+              },
+              "value": [
+                1773556315.458,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_pod_status_phase",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "staging",
+                "phase": "Running",
+                "pod": "frontend-759775d795-fm6hp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "uid": "4fab6983-57eb-41a3-83e9-0bac9033bb37"
+              },
+              "value": [
+                1773556315.458,
+                "1"
+              ]
+            }
+          ],
+          "oom_events": [],
+          "resource_quota_used": [],
+          "resource_quota_hard": [],
+          "hpa_current_replicas": [],
+          "hpa_max_replicas": [],
+          "node_memory_pressure": [
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "MemoryPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-control-plane",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773556315.516,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "MemoryPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker2",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773556315.516,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "MemoryPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773556315.516,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "MemoryPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker3",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773556315.516,
+                "0"
+              ]
+            }
+          ],
+          "node_cpu_pressure": [
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "PIDPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-control-plane",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773556315.539,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "PIDPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker2",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773556315.539,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "PIDPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773556315.539,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "PIDPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker3",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773556315.539,
+                "0"
+              ]
+            }
+          ],
+          "node_disk_pressure": [
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "DiskPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-control-plane",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773556315.568,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "DiskPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker2",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773556315.568,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "DiskPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773556315.568,
+                "0"
+              ]
+            },
+            {
+              "metric": {
+                "__name__": "kube_node_status_condition",
+                "condition": "DiskPressure",
+                "container": "kube-state-metrics",
+                "endpoint": "http",
+                "instance": "10.244.3.2:8080",
+                "job": "kube-state-metrics",
+                "namespace": "monitoring",
+                "node": "safekube-worker3",
+                "pod": "prometheus-stack-kube-state-metrics-8fb59657b-t7slp",
+                "service": "prometheus-stack-kube-state-metrics",
+                "status": "true"
+              },
+              "value": [
+                1773556315.568,
+                "0"
+              ]
+            }
+          ]
+        }
+      },
+      "events": {
+        "service": "frontend",
+        "namespace": "staging",
+        "window_seconds": 300,
+        "events": [],
+        "reason_counts": {},
+        "fault_hints": [],
+        "warning_event_count": 0,
+        "total_event_count": 0,
+        "dominant_reason": null
+      },
+      "captured_at": "2026-03-15T06:31:55.666268+00:00"
+    }
+  },
+  "logs": {
+    "service": "frontend",
+    "namespace": "staging",
+    "since_seconds": 180,
+    "pod_logs": {
+      "frontend-759775d795-fm6hp": {
+        "total_lines": 219,
+        "classified_lines": [
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"0ecacfcb-4b54-40ed-87de-b407ac852b3b\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart\",\"mess",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"7e90c00e-2cb6-42e4-87eb-15f659e8b8db\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/L9EC",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"7e90c00e-2cb6-42e4-87eb-15f659e8b8db\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/L9ECAV7KIM\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":8,\"message\":\"request complete\",\"session\":\"bb050a5b-b21d-4adf-ac5b-9338e64fb293\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"0ecacfcb-4b54-40ed-87de-b407ac852b3b\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart\",\"http.resp.bytes\":5025,\"http.resp.status\":500,\"http.resp.took_ms\":188,\"message\":\"request complete\",\"session\":\"e2e2e3a2-1736-408f-837b-d4ccf6e3c99c\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"5884576c-db5a-474b-a089-a99419fc509d\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart\",\"mess",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"5884576c-db5a-474b-a089-a99419fc509d\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart\",\"http.resp.bytes\":5025,\"http.resp.status\":500,\"http.resp.took_ms\":0,\"message\":\"request complete\",\"session\":\"ca0b0601-4bf9-4ec7-b1c6-0b3a1f08bf58\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:05",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"04779d45-f2f0-4d51-b2dc-7795a8a07acc\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/0PUK",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"04779d45-f2f0-4d51-b2dc-7795a8a07acc\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/0PUK6V6EV0\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":0,\"message\":\"request complete\",\"session\":\"9834e7d4-ff71-4a52-88c5-12c74754535a\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.24.160:7070: connect: connection refused\\\"\",\"http.req.id\":\"ab41d75f-0ad9-45d1-89ec-76655a5493ae\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\"",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"ab41d75f-0ad9-45d1-89ec-76655a5493ae\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"http.resp.bytes\":5021,\"http.resp.status\":500,\"http.resp.took_ms\":178,\"message\":\"request complete\",\"session\":\"7fe67458-6fb0-481d-9ddd-ee8d9a3fc222\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"9290fe6e-3f89-4b38-93ba-86d3b4b3f5d6\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/9SIQ",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"9290fe6e-3f89-4b38-93ba-86d3b4b3f5d6\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/9SIQT8TOJO\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":1,\"message\":\"request complete\",\"session\":\"f5b3b5bf-6689-47e2-aaa8-737e020384ba\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"68e24188-bd1b-4da3-adb0-c3fa7ce4f384\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart\",\"mess",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"68e24188-bd1b-4da3-adb0-c3fa7ce4f384\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart\",\"http.resp.bytes\":5025,\"http.resp.status\":500,\"http.resp.took_ms\":0,\"message\":\"request complete\",\"session\":\"f5b3b5bf-6689-47e2-aaa8-737e020384ba\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:05",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"4018768b-d9a4-42a6-a0ff-f396ad0afbb4\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"request started\",\"session\":\"bb050a5b-b21d-4adf-ac5b-9338e64fb293\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:06.324890253Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"4018768b-d9a4-42a6-a0ff-f396ad0afbb4\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"view user cart\",\"session\":\"bb050a5b-b21d-4adf-ac5b-9338e64fb293\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:06.325006294Z\"}",
+            "signals": [
+              "permission_denied",
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.24.160:7070: connect: connection refused\\\"\",\"http.req.id\":\"4018768b-d9a4-42a6-a0ff-f396ad0afbb4\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\"",
+            "signals": [
+              "connection_refused",
+              "permission_denied",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"4018768b-d9a4-42a6-a0ff-f396ad0afbb4\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"http.resp.bytes\":5021,\"http.resp.status\":500,\"http.resp.took_ms\":4,\"message\":\"request complete\",\"session\":\"bb050a5b-b21d-4adf-ac5b-9338e64fb293\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:06.",
+            "signals": [
+              "permission_denied",
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"c2e0918b-90cf-4046-81f6-d797972803b5\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/OLJC",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"c2e0918b-90cf-4046-81f6-d797972803b5\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/OLJCESPC7Z\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":1,\"message\":\"request complete\",\"session\":\"363b530a-f4af-4352-9ac4-4c367d29fb4b\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"8d54b4ae-8508-42dc-a7aa-d817cfb7aceb\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart\",\"message\":\"request started\",\"session\":\"363b530a-f4af-4352-9ac4-4c367d29fb4b\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:06.584504003Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"8d54b4ae-8508-42dc-a7aa-d817cfb7aceb\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart\",\"mess",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"8d54b4ae-8508-42dc-a7aa-d817cfb7aceb\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart\",\"http.resp.bytes\":5025,\"http.resp.status\":500,\"http.resp.took_ms\":0,\"message\":\"request complete\",\"session\":\"363b530a-f4af-4352-9ac4-4c367d29fb4b\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:06",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"d47a6f08-cafd-46fd-af33-3275ec047b69\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/L9EC",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"d47a6f08-cafd-46fd-af33-3275ec047b69\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/L9ECAV7KIM\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":1,\"message\":\"request complete\",\"session\":\"e2e2e3a2-1736-408f-837b-d4ccf6e3c99c\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"45662037-b3e2-49bc-862f-185fdd9717f7\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart\",\"mess",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"45662037-b3e2-49bc-862f-185fdd9717f7\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart\",\"http.resp.bytes\":5025,\"http.resp.status\":500,\"http.resp.took_ms\":0,\"message\":\"request complete\",\"session\":\"e2e2e3a2-1736-408f-837b-d4ccf6e3c99c\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:06",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"04894f86-2889-433c-9723-cb7783da9e95\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/1YMW",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"04894f86-2889-433c-9723-cb7783da9e95\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/1YMWWN1N4O\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":1,\"message\":\"request complete\",\"session\":\"39018bcf-8a79-439f-a913-634c55e65a47\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"403f9b5c-0b78-4f9f-a146-3ccf4f51f398\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/LS4PSXUNUM\",\"message\":\"request started\",\"session\":\"d0c40ae1-36d0-4868-a108-8d6a69c3a9c8\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:07.713307587Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"currency\":\"TRY\",\"http.req.id\":\"403f9b5c-0b78-4f9f-a146-3ccf4f51f398\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/LS4PSXUNUM\",\"id\":\"LS4PSXUNUM\",\"message\":\"serving product page\",\"session\":\"d0c40ae1-36d0-4868-a108-8d6a69c3a9c8\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:07.713443837Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"403f9b5c-0b78-4f9f-a146-3ccf4f51f398\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/LS4P",
+            "signals": [
+              "connection_refused",
+              "permission_denied",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"403f9b5c-0b78-4f9f-a146-3ccf4f51f398\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/LS4PSXUNUM\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":0,\"message\":\"request complete\",\"session\":\"d0c40ae1-36d0-4868-a108-8d6a69c3a9c8\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "permission_denied",
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.24.160:7070: connect: connection refused\\\"\",\"http.req.id\":\"71965dab-714d-441c-90e0-bbd767c6bc4e\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\"",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"71965dab-714d-441c-90e0-bbd767c6bc4e\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"http.resp.bytes\":5021,\"http.resp.status\":500,\"http.resp.took_ms\":4,\"message\":\"request complete\",\"session\":\"e2e2e3a2-1736-408f-837b-d4ccf6e3c99c\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:07.",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"6ad84444-b299-4c79-b2a0-df8b5a56c529\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/LS4P",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"6ad84444-b299-4c79-b2a0-df8b5a56c529\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/LS4PSXUNUM\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":0,\"message\":\"request complete\",\"session\":\"bb050a5b-b21d-4adf-ac5b-9338e64fb293\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.24.160:7070: connect: connection refused\\\"\",\"http.req.id\":\"4245bfc8-3f46-441e-b9ab-357cdfc413a3\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\"",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"4245bfc8-3f46-441e-b9ab-357cdfc413a3\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"http.resp.bytes\":5021,\"http.resp.status\":500,\"http.resp.took_ms\":4,\"message\":\"request complete\",\"session\":\"363b530a-f4af-4352-9ac4-4c367d29fb4b\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:09.",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve products: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"97224ffa-c2f8-4736-bbae-62f3c1513de8\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"message\"",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"97224ffa-c2f8-4736-bbae-62f3c1513de8\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"http.resp.bytes\":5020,\"http.resp.status\":500,\"http.resp.took_ms\":4,\"message\":\"request complete\",\"session\":\"f5b3b5bf-6689-47e2-aaa8-737e020384ba\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:09.5689",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"09c7ecb3-072a-4f12-8276-ce8f335e855f\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/9SIQ",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"09c7ecb3-072a-4f12-8276-ce8f335e855f\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/9SIQT8TOJO\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":0,\"message\":\"request complete\",\"session\":\"efe199ab-bb6a-4b85-94b6-3dbf5f474f77\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"663367f8-939b-4988-81d9-4c8bd33a3ca5\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"request started\",\"session\":\"bb050a5b-b21d-4adf-ac5b-9338e64fb293\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:10.245020254Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.24.160:7070: connect: connection refused\\\"\",\"http.req.id\":\"663367f8-939b-4988-81d9-4c8bd33a3ca5\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\"",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"663367f8-939b-4988-81d9-4c8bd33a3ca5\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"http.resp.bytes\":5021,\"http.resp.status\":500,\"http.resp.took_ms\":5,\"message\":\"request complete\",\"session\":\"bb050a5b-b21d-4adf-ac5b-9338e64fb293\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:10.",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"1dabdfc0-446a-4ff1-ad17-4b17acb2b65c\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/L9EC",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"1dabdfc0-446a-4ff1-ad17-4b17acb2b65c\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/L9ECAV7KIM\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":1,\"message\":\"request complete\",\"session\":\"9834e7d4-ff71-4a52-88c5-12c74754535a\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"1ff9fd16-ebbb-41fa-94ef-462d36e80c7b\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"message\":\"request started\",\"session\":\"363b530a-f4af-4352-9ac4-4c367d29fb4b\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:11.093615005Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve products: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"1ff9fd16-ebbb-41fa-94ef-462d36e80c7b\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"message\"",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"1ff9fd16-ebbb-41fa-94ef-462d36e80c7b\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"http.resp.bytes\":5020,\"http.resp.status\":500,\"http.resp.took_ms\":3,\"message\":\"request complete\",\"session\":\"363b530a-f4af-4352-9ac4-4c367d29fb4b\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:11.0974",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"3912170d-9462-4b5e-8092-e507501df893\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/LS4P",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"3912170d-9462-4b5e-8092-e507501df893\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/LS4PSXUNUM\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":1,\"message\":\"request complete\",\"session\":\"39018bcf-8a79-439f-a913-634c55e65a47\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"dc874757-6852-4a9c-819d-ca4d23d0f462\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/LS4P",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"dc874757-6852-4a9c-819d-ca4d23d0f462\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/LS4PSXUNUM\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":1,\"message\":\"request complete\",\"session\":\"e2e2e3a2-1736-408f-837b-d4ccf6e3c99c\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"dddabae6-8516-490e-a86b-18b2863a5a3f\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/9SIQ",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"dddabae6-8516-490e-a86b-18b2863a5a3f\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/9SIQT8TOJO\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":1,\"message\":\"request complete\",\"session\":\"efe199ab-bb6a-4b85-94b6-3dbf5f474f77\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"71015a6f-0fbb-4f42-9572-2aabb38ff38f\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/2ZYF",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"71015a6f-0fbb-4f42-9572-2aabb38ff38f\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/2ZYFJ3GM2N\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":1,\"message\":\"request complete\",\"session\":\"d0c40ae1-36d0-4868-a108-8d6a69c3a9c8\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"b814c4d1-6ea6-4f7d-9791-f6e7cb779526\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/2ZYF",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"b814c4d1-6ea6-4f7d-9791-f6e7cb779526\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/2ZYFJ3GM2N\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":0,\"message\":\"request complete\",\"session\":\"bb050a5b-b21d-4adf-ac5b-9338e64fb293\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"318282eb-3141-42a7-bbe1-0f7f983e00df\",\"http.req.method\":\"POST\",\"http.req.path\":\"/setCurrency\",\"http.resp.bytes\":0,\"http.resp.status\":302,\"http.resp.took_ms\":0,\"message\":\"request complete\",\"session\":\"7fe67458-6fb0-481d-9ddd-ee8d9a3fc222\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:3",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve products: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"c448a255-ee39-4d9b-bf51-34171f4a4906\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"message\"",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"c448a255-ee39-4d9b-bf51-34171f4a4906\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"http.resp.bytes\":5020,\"http.resp.status\":500,\"http.resp.took_ms\":3,\"message\":\"request complete\",\"session\":\"7fe67458-6fb0-481d-9ddd-ee8d9a3fc222\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:14.6646",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"cc5b4d21-b3fa-4114-aacb-cc2948d8a37c\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/0PUK",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"cc5b4d21-b3fa-4114-aacb-cc2948d8a37c\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/0PUK6V6EV0\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":1,\"message\":\"request complete\",\"session\":\"39018bcf-8a79-439f-a913-634c55e65a47\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"2336e632-607b-41b8-ad7a-c98651fa5e52\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/OLJC",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"2336e632-607b-41b8-ad7a-c98651fa5e52\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/OLJCESPC7Z\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":0,\"message\":\"request complete\",\"session\":\"bb050a5b-b21d-4adf-ac5b-9338e64fb293\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"b39e9562-350b-4635-a7ec-92e9f9cf5b44\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/2ZYF",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"b39e9562-350b-4635-a7ec-92e9f9cf5b44\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/2ZYFJ3GM2N\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":1,\"message\":\"request complete\",\"session\":\"e2e2e3a2-1736-408f-837b-d4ccf6e3c99c\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"bc021829-5037-4135-93d8-06601a5961f2\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"message\":\"request started\",\"session\":\"efe199ab-bb6a-4b85-94b6-3dbf5f474f77\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:15.343003382Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"currency\":\"CAD\",\"http.req.id\":\"bc021829-5037-4135-93d8-06601a5961f2\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"message\":\"home\",\"session\":\"efe199ab-bb6a-4b85-94b6-3dbf5f474f77\",\"severity\":\"info\",\"timestamp\":\"2026-03-15T06:33:15.343053132Z\"}",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve products: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"bc021829-5037-4135-93d8-06601a5961f2\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"message\"",
+            "signals": [
+              "connection_refused",
+              "http_5xx",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"bc021829-5037-4135-93d8-06601a5961f2\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"http.resp.bytes\":5020,\"http.resp.status\":500,\"http.resp.took_ms\":3,\"message\":\"request complete\",\"session\":\"efe199ab-bb6a-4b85-94b6-3dbf5f474f77\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:15.3468",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"2c154c39-30d7-45fc-b242-8d4a69f82723\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/66VC",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"2c154c39-30d7-45fc-b242-8d4a69f82723\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/66VCHSJNUP\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":0,\"message\":\"request complete\",\"session\":\"f5b3b5bf-6689-47e2-aaa8-737e020384ba\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"ca4e79bd-f860-4385-8507-557c9aca4431\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart\",\"mess",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"ca4e79bd-f860-4385-8507-557c9aca4431\",\"http.req.method\":\"POST\",\"http.req.path\":\"/cart\",\"http.resp.bytes\":5025,\"http.resp.status\":500,\"http.resp.took_ms\":0,\"message\":\"request complete\",\"session\":\"f5b3b5bf-6689-47e2-aaa8-737e020384ba\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:15",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve products: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"99b92b8b-03cb-4ac1-b754-5b8ba573b4ba\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"message\"",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"99b92b8b-03cb-4ac1-b754-5b8ba573b4ba\",\"http.req.method\":\"GET\",\"http.req.path\":\"/\",\"http.resp.bytes\":5020,\"http.resp.status\":500,\"http.resp.took_ms\":4,\"message\":\"request complete\",\"session\":\"e2e2e3a2-1736-408f-837b-d4ccf6e3c99c\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:18.1765",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"2840ec50-f5fe-4294-a676-d23c6aa828c4\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"request started\",\"session\":\"363b530a-f4af-4352-9ac4-4c367d29fb4b\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:18.253053842Z\"}",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"2840ec50-f5fe-4294-a676-d23c6aa828c4\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\":\"view user cart\",\"session\":\"363b530a-f4af-4352-9ac4-4c367d29fb4b\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:18.253169342Z\"}",
+            "signals": [
+              "resource_exhausted"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.24.160:7070: connect: connection refused\\\"\",\"http.req.id\":\"2840ec50-f5fe-4294-a676-d23c6aa828c4\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\"",
+            "signals": [
+              "connection_refused",
+              "resource_exhausted",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"2840ec50-f5fe-4294-a676-d23c6aa828c4\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"http.resp.bytes\":5021,\"http.resp.status\":500,\"http.resp.took_ms\":3,\"message\":\"request complete\",\"session\":\"363b530a-f4af-4352-9ac4-4c367d29fb4b\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:18.",
+            "signals": [
+              "resource_exhausted",
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.24.160:7070: connect: connection refused\\\"\",\"http.req.id\":\"087ffc88-31ce-4ece-8b66-dbbb520106e8\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\"",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"087ffc88-31ce-4ece-8b66-dbbb520106e8\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"http.resp.bytes\":5021,\"http.resp.status\":500,\"http.resp.took_ms\":1,\"message\":\"request complete\",\"session\":\"efe199ab-bb6a-4b85-94b6-3dbf5f474f77\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:19.",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve cart: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.24.160:7070: connect: connection refused\\\"\",\"http.req.id\":\"541a4df9-ed08-4166-9be2-46da7fdb633d\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"message\"",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"541a4df9-ed08-4166-9be2-46da7fdb633d\",\"http.req.method\":\"GET\",\"http.req.path\":\"/cart\",\"http.resp.bytes\":5021,\"http.resp.status\":500,\"http.resp.took_ms\":0,\"message\":\"request complete\",\"session\":\"d0c40ae1-36d0-4868-a108-8d6a69c3a9c8\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:19.",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"c21a7f5c-a94b-4355-8166-2ea9e85c13c9\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/LS4P",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"c21a7f5c-a94b-4355-8166-2ea9e85c13c9\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/LS4PSXUNUM\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":0,\"message\":\"request complete\",\"session\":\"363b530a-f4af-4352-9ac4-4c367d29fb4b\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"21e773f1-9728-4c20-bdea-b39bed95cb76\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/66VC",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"21e773f1-9728-4c20-bdea-b39bed95cb76\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/66VCHSJNUP\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":1,\"message\":\"request complete\",\"session\":\"9834e7d4-ff71-4a52-88c5-12c74754535a\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"755dd0c9-bfd5-481d-8a57-2864eee8df8a\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/L9EC",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"755dd0c9-bfd5-481d-8a57-2864eee8df8a\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/L9ECAV7KIM\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":1,\"message\":\"request complete\",\"session\":\"bb050a5b-b21d-4adf-ac5b-9338e64fb293\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"http.req.id\":\"ed731b0e-4018-4b57-80fb-cb32e0039f45\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/OLJCESPC7Z\",\"message\":\"request started\",\"session\":\"363b530a-f4af-4352-9ac4-4c367d29fb4b\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:23.682996428Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"currency\":\"USD\",\"http.req.id\":\"ed731b0e-4018-4b57-80fb-cb32e0039f45\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/OLJCESPC7Z\",\"id\":\"OLJCESPC7Z\",\"message\":\"serving product page\",\"session\":\"363b530a-f4af-4352-9ac4-4c367d29fb4b\",\"severity\":\"debug\",\"timestamp\":\"2026-03-15T06:33:23.683175136Z\"}",
+            "signals": [
+              "permission_denied"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"ed731b0e-4018-4b57-80fb-cb32e0039f45\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/OLJC",
+            "signals": [
+              "connection_refused",
+              "permission_denied",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"ed731b0e-4018-4b57-80fb-cb32e0039f45\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/OLJCESPC7Z\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":1,\"message\":\"request complete\",\"session\":\"363b530a-f4af-4352-9ac4-4c367d29fb4b\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "permission_denied",
+              "http_5xx"
+            ],
+            "severity": "info"
+          },
+          {
+            "line": "{\"error\":\"could not retrieve product: rpc error: code = Unavailable desc = connection error: desc = \\\"transport: Error while dialing: dial tcp 10.96.48.238:3550: connect: connection refused\\\"\",\"http.req.id\":\"bc00909c-0d8f-4ffe-b329-fbc0c9e9af36\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/2ZYF",
+            "signals": [
+              "connection_refused",
+              "grpc_error"
+            ],
+            "severity": "error"
+          },
+          {
+            "line": "{\"http.req.id\":\"bc00909c-0d8f-4ffe-b329-fbc0c9e9af36\",\"http.req.method\":\"GET\",\"http.req.path\":\"/product/2ZYFJ3GM2N\",\"http.resp.bytes\":5023,\"http.resp.status\":500,\"http.resp.took_ms\":0,\"message\":\"request complete\",\"session\":\"e2e2e3a2-1736-408f-837b-d4ccf6e3c99c\",\"severity\":\"debug\",\"timestamp\":\"2026-0",
+            "signals": [
+              "http_5xx"
+            ],
+            "severity": "info"
+          }
+        ],
+        "signal_counts": {
+          "connection_refused": 47,
+          "permission_denied": 13,
+          "resource_exhausted": 5,
+          "http_5xx": 54,
+          "grpc_error": 47
+        },
+        "error_line_count": 47,
+        "warning_line_count": 0
+      }
+    },
+    "aggregate_signals": {
+      "connection_refused": 47,
+      "permission_denied": 13,
+      "resource_exhausted": 5,
+      "http_5xx": 54,
+      "grpc_error": 47
+    },
+    "dominant_signal": "http_5xx"
+  },
+  "events": {
+    "service": "frontend",
+    "namespace": "staging",
+    "window_seconds": 180,
+    "events": [
+      {
+        "reason": "Created",
+        "message": "Container created",
+        "type": "Normal",
+        "count": 34,
+        "age_seconds": 64,
+        "involved_kind": "Pod",
+        "involved_name": "frontend-759775d795-fm6hp",
+        "fault_hint": null
+      },
+      {
+        "reason": "Started",
+        "message": "Container started",
+        "type": "Normal",
+        "count": 34,
+        "age_seconds": 64,
+        "involved_kind": "Pod",
+        "involved_name": "frontend-759775d795-fm6hp",
+        "fault_hint": null
+      },
+      {
+        "reason": "Unhealthy",
+        "message": "Liveness probe failed: Get \"http://10.244.2.10:8080/_healthz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+        "type": "Warning",
+        "count": 108,
+        "age_seconds": 34,
+        "involved_kind": "Pod",
+        "involved_name": "frontend-759775d795-fm6hp",
+        "fault_hint": "readiness_probe_fail"
+      },
+      {
+        "reason": "Unhealthy",
+        "message": "Readiness probe failed: Get \"http://10.244.2.10:8080/_healthz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+        "type": "Warning",
+        "count": 126,
+        "age_seconds": 31,
+        "involved_kind": "Pod",
+        "involved_name": "frontend-759775d795-fm6hp",
+        "fault_hint": "readiness_probe_fail"
+      },
+      {
+        "reason": "Killing",
+        "message": "Container server failed liveness probe, will be restarted",
+        "type": "Normal",
+        "count": 33,
+        "age_seconds": 64,
+        "involved_kind": "Pod",
+        "involved_name": "frontend-759775d795-fm6hp",
+        "fault_hint": "pod_kill"
+      },
+      {
+        "reason": "Pulled",
+        "message": "Container image \"us-central1-docker.pkg.dev/google-samples/microservices-demo/frontend:v0.10.5\" already present on machine and can be accessed by the pod",
+        "type": "Normal",
+        "count": 33,
+        "age_seconds": 64,
+        "involved_kind": "Pod",
+        "involved_name": "frontend-759775d795-fm6hp",
+        "fault_hint": null
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 91,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "frontend-759775d795-fm6hp",
+        "fault_hint": null
+      },
+      {
+        "reason": "Updated",
+        "message": "Successfully update ObservedGeneration and FailedMessage of resource",
+        "type": "Normal",
+        "count": 1,
+        "age_seconds": 31,
+        "involved_kind": "PodNetworkChaos",
+        "involved_name": "frontend-759775d795-fm6hp",
+        "fault_hint": null
+      }
+    ],
+    "reason_counts": {
+      "Created": 34,
+      "Started": 34,
+      "Unhealthy": 234,
+      "Killing": 33,
+      "Pulled": 33,
+      "Updated": 2
+    },
+    "fault_hints": [
+      "readiness_probe_fail",
+      "pod_kill"
+    ],
+    "warning_event_count": 234,
+    "total_event_count": 8,
+    "dominant_reason": "Unhealthy"
+  },
+  "dependency_impact": {
+    "faulted_service": "frontend",
+    "namespace": "staging",
+    "timestamp": "2026-03-15T06:33:26.011686+00:00",
+    "all_service_health": {
+      "adservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "cartservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 0,
+        "available_replicas": 0,
+        "degraded": true,
+        "completely_down": true
+      },
+      "checkoutservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "currencyservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "emailservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "frontend": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "loadgenerator": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "paymentservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "productcatalogservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 0,
+        "available_replicas": 0,
+        "degraded": true,
+        "completely_down": true
+      },
+      "recommendationservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "redis-cart": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      },
+      "shippingservice": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "degraded": false,
+        "completely_down": false
+      }
+    },
+    "pod_states": {
+      "adservice": [
+        {
+          "pod_name": "adservice-64dd5464b8-m696s",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "cartservice": [
+        {
+          "pod_name": "cartservice-7956c8c845-mgjbd",
+          "phase": "Running",
+          "ready": false,
+          "containers": [
+            {
+              "name": "server",
+              "ready": false,
+              "restart_count": 56,
+              "waiting_reason": "CrashLoopBackOff"
+            }
+          ]
+        }
+      ],
+      "checkoutservice": [
+        {
+          "pod_name": "checkoutservice-dcf4c5c7b-s7r8s",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 21
+            }
+          ]
+        }
+      ],
+      "currencyservice": [
+        {
+          "pod_name": "currencyservice-8fdf6cf9d-fmvpc",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "emailservice": [
+        {
+          "pod_name": "emailservice-588bb96b8-59hs8",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "frontend": [
+        {
+          "pod_name": "frontend-759775d795-fm6hp",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 33
+            }
+          ]
+        }
+      ],
+      "loadgenerator": [
+        {
+          "pod_name": "loadgenerator-5c7cbd94ff-hsv7j",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "main",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "paymentservice": [
+        {
+          "pod_name": "paymentservice-66c65775b-rfsbp",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 20
+            }
+          ]
+        }
+      ],
+      "productcatalogservice": [
+        {
+          "pod_name": "productcatalogservice-c4cfd98fb-v5ljm",
+          "phase": "Running",
+          "ready": false,
+          "containers": [
+            {
+              "name": "server",
+              "ready": false,
+              "restart_count": 24,
+              "waiting_reason": "CrashLoopBackOff"
+            }
+          ]
+        }
+      ],
+      "recommendationservice": [
+        {
+          "pod_name": "recommendationservice-b5b5bfc56-xcwcq",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "redis-cart": [
+        {
+          "pod_name": "redis-cart-6899b65948-2prhj",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "redis",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ],
+      "shippingservice": [
+        {
+          "pod_name": "shippingservice-5dcc4d7bd-z72df",
+          "phase": "Running",
+          "ready": true,
+          "containers": [
+            {
+              "name": "server",
+              "ready": true,
+              "restart_count": 0
+            }
+          ]
+        }
+      ]
+    },
+    "direct_dependencies": [
+      "productcatalogservice",
+      "currencyservice",
+      "cartservice",
+      "recommendationservice",
+      "shippingservice",
+      "checkoutservice",
+      "adservice"
+    ],
+    "upstream_dependents": [],
+    "impacted_services": {
+      "productcatalogservice": {
+        "health": {
+          "desired_replicas": 1,
+          "ready_replicas": 0,
+          "available_replicas": 0,
+          "degraded": true,
+          "completely_down": true
+        },
+        "relationship": "dependency"
+      },
+      "cartservice": {
+        "health": {
+          "desired_replicas": 1,
+          "ready_replicas": 0,
+          "available_replicas": 0,
+          "degraded": true,
+          "completely_down": true
+        },
+        "relationship": "dependency"
+      }
+    },
+    "cascade_depth": 2
+  }
+}

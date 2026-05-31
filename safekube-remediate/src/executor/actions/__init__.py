@@ -1,1 +1,1 @@
-"""Remediation action implementations - one per runbook."""
+"""Remediation action implementations."""
